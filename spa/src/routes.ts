@@ -19,6 +19,7 @@ import InformationPage from "./pages/Information.vue";
 import NeighborhoodPage from "./pages/neighborhood/NeighborhoodPage.vue";
 import NeighborhoodMapPage from "./pages/neighborhood/NeighborhoodMapPage.vue";
 import NeighborhoodTools from "@/pages/neighborhood/NeighborhoodTools.vue";
+import NeighborhoodUpdatePage from "@/pages/neighborhood/NeighborhoodUpdatePage.vue";
 
 import BlockPage from "./pages/block/BlockPage.vue";
 import BlockMapPage from "./pages/block/BlockMapPage.vue";
@@ -268,6 +269,12 @@ export default [
         path: "",
         component: AccessRights,
         name: "neighborhoodAccessRights",
+        meta: { wrapper: true },
+      },
+      {
+        path: "update",
+        component: NeighborhoodUpdatePage,
+        name: "neighborhoodUpdate",
         meta: { wrapper: true },
       },
       {
