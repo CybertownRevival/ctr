@@ -1,0 +1,184 @@
+#VRML V2.0 utf8
+
+EXTERNPROTO BlaxxunZone [
+eventIn         MFNode   addEvents
+eventIn         MFNode   removeEvents
+eventIn         MFNode   addAvatars
+eventIn         MFNode   removeAvatars
+exposedField    MFNode   events
+exposedField    MFNode   avatars
+eventOut        MFNode   events_added
+eventOut        MFNode   events_removed
+eventOut        MFNode   avatars_added
+eventOut        MFNode   avatars_removed
+eventIn         SFInt32  set_myAvatarGesture
+eventIn         SFInt32  myAvatarGestureFromServer
+eventOut        SFInt32  myAvatarGesture_changed
+eventOut        SFInt32  myAvatarGestureToServer
+exposedField    MFString sendToChat
+exposedField    SFFloat  beamToDistance
+exposedField    MFString groupChatName
+exposedField    MFString groupChat
+] "/externprotos/shared_xite.wrl#BlaxxunZone"
+
+EXTERNPROTO SharedObject [
+exposedField SFVec3f translation
+exposedField SFRotation rotation
+exposedField MFNode children
+exposedField SFString name
+exposedField SFString id
+eventIn SFBool startMove
+eventOut SFBool isOver
+eventOut SFTime touchTime
+eventOut SFVec3f newPosition
+eventOut SFRotation newRotation
+] "/externprotos/shared_xite.wrl#SharedObject"
+
+EXTERNPROTO SharedEvent [
+exposedField   SFString	name
+exposedField   SFString	type
+eventIn	       SFTime   set_time
+eventOut       SFTime   timeToServer
+eventIn	       SFTime   timeFromServer
+eventOut       SFTime   time_changed
+] [ "/externprotos/shared_xite.wrl#SharedEvent" ]
+
+PROTO BlaxxunZone [#PROTO supplied by BLAXXUN
+eventIn         MFNode   addEvents
+eventIn         MFNode   removeEvents
+eventIn         MFNode   addAvatars
+eventIn         MFNode   removeAvatars
+exposedField    MFNode   events NULL
+exposedField    MFNode   avatars NULL
+exposedField    SFString myAvatarURL ""
+exposedField    SFString myAvatarName ""
+exposedField    SFFloat  number_avatars 0
+eventOut        MFNode   avatars_added
+eventOut        MFNode   avatars_removed
+exposedField    MFNode   avatarLOD []
+exposedField    MFFloat   avatarRange []
+]{
+Transform {
+addChildren IS addEvents
+removeChildren IS removeEvents
+children IS events
+}
+Transform {
+        addChildren IS addAvatars
+        removeChildren IS removeAvatars
+        children IS avatars
+}
+}# END BlaxxunZone
+
+DEF SharedZone BlaxxunZone {
+  events [
+
+   ]
+}
+
+DEF Scene Group {}
+
+
+WorldInfo { title "Paradise Isle" info ["(c) April 2026 by Morning.star"
+"This world's name & water texture water010.jpg provided by LSS"
+"Dedicated to Those Who Appreciate & Work to Preserve Our Planet's Natural Beauty & Resources"]}
+
+NavigationInfo {
+avatarSize [ 0.25, 1.75, 0.75 ]
+headlight TRUE
+speed 5
+type ["WALK","ANY"]
+visibilityLimit 1200 }
+
+DirectionalLight { direction -0.6 -0.6 -0.6 }
+DirectionalLight { direction 0.6 0.6 0.6 }
+DirectionalLight { direction -0.4 -0.4 -0.4 }
+DirectionalLight { direction 0.4 0.4 0.4 }
+
+DEF World Viewpoint { position 0 0 0 orientation 0 0 0 0 description "Paradise Isle" }
+
+Background { groundAngle 1.57
+groundColor [ 0.3 0.5 0.74, 0.3 0.6 0.82, ]
+skyAngle [ 0.05, 0.1, 1, 1.57 ]
+skyColor [ 0.31 0.31 0.54, 0.31 0.31 0.54, 0.31 0.31 0.54, 0.51 0.51 0.74, 0.65 0.73 0.84 ]}
+
+#island
+Transform { translation -200 -19.3 -370 children [
+Shape { appearance Appearance { material Material { emissiveColor 0.3 0.3 0.3 }
+texture ImageTexture { url "land.jpg" }
+textureTransform TextureTransform { scale 4 4 }}
+geometry ElevationGrid { xDimension 22 xSpacing 20 zDimension 22 zSpacing 20
+height [
+-22.5 -22.5 -22.5 -22.5 -22.5 -22.5 -22.5 -22.5 -22.5 -22.5 -22.5 -22.5 -22.5 -22.5 -22.5 -22.5 -22.5 -22.5 -22.5 -22.5 -22.5 -22.5
+-22.5 15 15 15 17.5 17.5 16 16 15 11 11 11 15 18 18 18 17.5 16 14 13 -20 -22.5
+-22.5 15 15 15 15 17 20 18 15 12.5 12.5 15 20 20 20.5 20.5 20.5 16 14 12.5 -20 -22.5
+-22.5 15 16 17 18 20 22 23 22.5 22.5 22.5 22.5 22.5 21 20 20.5 20.5 10 10 10 -20 -22.5
+-22.5 13.5 17 18.5 21 21.5 22.5 22.5 22.5 22.5 22.5 22.5 20 15 17.5 15 17.5 10 12.5 10 -20 -22.5
+-22.5 12.5 21 21.5 22 22 22.5 22.5 22.5 22.5 22.5 22.5 24 12.5 12.5 12.5 12.5 15 12.5 10 -20 -22.5
+-22.5 11 21 22 22 22.5 23 23 22.5 22.5 22.5 22.5 24 12.5 17.5 20 17.5 17.5 12.5 10 -20 -22.5
+-22.5 5 20.5 22.5 22.5 23 24 25 25 25 25 25 25 25 25 17.5 10 17.5 12.5 10 -20 -22.5
+-22.5 6 16 17.5 22.5 22.5 25 25 25 25 25 25 25 25 25 12.5 17.5 15 12.5 10 -20 -22.5
+-22.5 5 15 17.5 20 21 25 25 25 25 25 25 25 25 25 17.5 15 17.5 12.5 10 -20 -22.5
+-22.5 -5 15 17.5 19 21 20 25 25 25 25 25 25 25 25 17.5 16 10 12.5 10 -20 -22.5
+-22.5 -10 15 17.5 17.5 20 20 25 25 25 25 25 25 25 25 17.5 16 12.5 12.5 10 -20 -22.5
+-22.5 -15 10 17.5 17.5 20 20 25 25 25 25 25 25 25 25 25 21 12.5 12.5 10 -20 -22.5
+-22.5 -20 10 12.5 20 20 25 25 25 25 25 25 25 25 25 22.5 17.5 17.5 12.5 10 -20 -22.5
+-22.5 -20 10 12.5 20 20 25 25 25 25 25 25 25 25 25 20 17.5 20 12.5 10 -20 -22.5
+-22.5 -20 10 12.5 20 20 25 25 20 25 25 22.5 22.5 25 22.5 20 15 15 12.5 10 -20 -22.5
+-22.5 -20 10 12.5 20 17.5 20 17.5 17.5 20 22.5 22.5 22.5 22.5 21 15 15 15 12.5 10 -20 -22.5
+-22.5 -20 10 12.5 17.5 20 17.5 20 17.5 20 20 22.5 22.5 22.5 22.5 20 20 15 12.5 10 -20 -22.5
+-22.5 -20 10 12.5 12.5 12.5 12.5 17.5 17.5 17.5 17.5 17.5 18.35 20 20 20 19.5 19 17.5 10 -20 -22.5
+-22.5 -20 12.5 15 14 15 16.5 17 17.5 17.5 17.5 17.5 17.5 17 16.5 16 17 15 12 10 -20 -22.5
+-22.5 -17.5 10 11 12 13 13.5 13 15 15 15 12.5 12.5 15 15 12.5 10 10 10 10 -17.5 -22.5
+-22.5 -22.5 -22.5 -22.5 -22.5 -22.5 -22.5 -22.5 -22.5 -22.5 -22.5 -22.5 -22.5 -22.5 -22.5 -22.5 -22.5 -22.5 -22.5 -22.5 -22.5 -22.5 ]
+creaseAngle 3 }}
+]}
+#water
+Group { children [
+Collision { collide FALSE children [
+Transform { translation 54 -3.5 -212 children [
+Shape { appearance Appearance { material Material { transparency 0.1 }
+texture ImageTexture { url "water010.jpg" }
+textureTransform TextureTransform { rotation 1.571 scale 100 55 }}
+geometry Box { size 640 0.001 660 }}
+]}
+]}
+]}
+#rear ground
+Transform { translation -362.5 -10.3 -620 children [
+Shape { appearance Appearance { material Material {}
+texture ImageTexture { url "land.jpg" }
+textureTransform TextureTransform { scale 3 3 }}
+geometry ElevationGrid { xDimension 22 xSpacing 40 zDimension 22 zSpacing 40
+height [
+24 24 24 24 24 24 24 24 24 24 24 24 24 24 24 24 24 24 24 24 24 24
+24 25 23 25 25 25 25 25 21 22 22 23 24 23 22 21 20 21 21 22 23 24
+24 24 22 20 20 18 20 20 19 20 20 19 18 17 16 15 16 17 18 19 20 24
+24 22 19 22 2.5 2.5 2.5 14 15 14 2.5 2.5 2.5 2.5 2.5 12 21 25 10 25 25 24
+24 19 18 20 1.5 2 1.5 2 1.5 2 1.5 2 -5 -5 -5 2.5 1.5 2 12 20 25 24
+24 18 17 2.5 2 1.5 2 -5 -5 -5 -5 -5 -5 -5 -5 -5 -5 1.5 12 25 25 24
+24 17 16 2.5 -5 -5 -5 -5 -50 -50 -50 -50 -50 -50 -50 -50 -5 2 2.5 25 22 24
+24 23 17 2.5 -5 -5 -50 -50 -50 -50 -50 -50 -50 -50 -50 -5 -5 2 2.5 14 17 24
+24 23 18 2.5 -5 -5 -50 -50 -50 -50 -50 -50 -50 -50 -50 -50 -5 1.5 15 20 25 24
+24 22 20 2.5 -5 -5 -5 -50 -50 -50 -50 -50 -50 -50 -50 -50 2.5 2.5 2.5 20 25 24
+24 22 19 2.5 -5 -5 -5 -50 -50 -50 -50 -50 -50 -50 -50 -50 2 2.5 14 16 18 24
+24 22 18 2.5 -2 -5 -5 -50 -50 -50 -50 -50 -50 -50 -50 -50 -50 2 2.5 20 25 24
+24 20 20 14 -5 -5 -50 -50 -50 -50 -50 -50 -50 -50 -50 -50 2 1.5 2.5 20 25 24
+24 21 20 15 -5 -5 -50 -50 -50 -50 -50 -50 -50 -50 -50 -50 1.5 2 2.5 20 13 24
+24 22 21 14 -5 -5 -5 -50 -50 -50 -50 -50 -50 -50 -50 -50 2 1.5 2.5 14 16 24
+24 22 20 2.5 -5 -5 -5 -50 -5 -5 -5 -5 0 5 6 8.5 8 6 2.5 17 23 24
+24 21 19 15 2 -5 -5 -5 -5 -5 -5 -2 1 3 5 7 8.5 8 4 20 21 24
+24 21 22 21 3 -2 -2 -5 -5 -5 -5 -1 1 3 5 7 8 6 2.5 15 17 24
+24 20 23 22 18 2.5 2.5 2.5 2.5 13 2.5 2.5 2.5 2.5 2.5 2.5 2.5 2.5 15 16 18 24
+24 20 23 24 22 21 20 19 18 17 16 15 14 20 13 14 15 14 13 14 15 24
+24 20 24 23 22 23 24 25 21 25 25 25 25 25 25 17 16 17 16 15 14 24
+24 24 24 24 24 24 24 24 24 24 24 24 24 24 24 24 24 24 24 24 24 24 ]
+creaseAngle 3 }}
+]}
+#waterbottom
+Transform { translation 37 -4.7 -200 children [
+Shape { appearance Appearance { material Material {}
+texture ImageTexture { url "land.jpg" }
+textureTransform TextureTransform { scale 2 2 }}
+geometry Box { size 700 0.001 625 }}
+]}

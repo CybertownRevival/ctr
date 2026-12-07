@@ -1,0 +1,172 @@
+#VRML V2.0 utf8
+
+EXTERNPROTO BlaxxunZone [
+eventIn         MFNode   addEvents
+eventIn         MFNode   removeEvents
+eventIn         MFNode   addAvatars
+eventIn         MFNode   removeAvatars
+exposedField    MFNode   events
+exposedField    MFNode   avatars
+eventOut        MFNode   events_added
+eventOut        MFNode   events_removed
+eventOut        MFNode   avatars_added
+eventOut        MFNode   avatars_removed
+eventIn         SFInt32  set_myAvatarGesture
+eventIn         SFInt32  myAvatarGestureFromServer
+eventOut        SFInt32  myAvatarGesture_changed
+eventOut        SFInt32  myAvatarGestureToServer
+exposedField    MFString sendToChat
+exposedField    SFFloat  beamToDistance
+exposedField    MFString groupChatName
+exposedField    MFString groupChat
+] "/externprotos/shared_xite.wrl#BlaxxunZone"
+
+EXTERNPROTO SharedObject [
+exposedField SFVec3f translation
+exposedField SFRotation rotation
+exposedField MFNode children
+exposedField SFString name
+exposedField SFString id
+eventIn SFBool startMove
+eventOut SFBool isOver
+eventOut SFTime touchTime
+eventOut SFVec3f newPosition
+eventOut SFRotation newRotation
+] "/externprotos/shared_xite.wrl#SharedObject"
+
+EXTERNPROTO SharedEvent [
+exposedField   SFString	name
+exposedField   SFString	type
+eventIn	       SFTime   set_time
+eventOut       SFTime   timeToServer
+eventIn	       SFTime   timeFromServer
+eventOut       SFTime   time_changed
+] [ "/externprotos/shared_xite.wrl#SharedEvent" ]
+
+PROTO BlaxxunZone [#PROTO supplied by BLAXXUN
+eventIn         MFNode   addEvents
+eventIn         MFNode   removeEvents
+eventIn         MFNode   addAvatars
+eventIn         MFNode   removeAvatars
+exposedField    MFNode   events NULL
+exposedField    MFNode   avatars NULL
+exposedField    SFString myAvatarURL ""
+exposedField    SFString myAvatarName ""
+exposedField    SFFloat  number_avatars 0
+eventOut        MFNode   avatars_added
+eventOut        MFNode   avatars_removed
+exposedField    MFNode   avatarLOD []
+exposedField    MFFloat   avatarRange []
+]{
+Transform {
+addChildren IS addEvents
+removeChildren IS removeEvents
+children IS events
+}
+Transform {
+        addChildren IS addAvatars
+        removeChildren IS removeAvatars
+        children IS avatars
+}
+}# END BlaxxunZone
+
+DEF SharedZone BlaxxunZone {
+  events [
+
+   ]
+}
+
+DEF Scene Group {}
+
+
+WorldInfo { title "Hrafndal" info ["(c) APRIL 2026 by Morning.star"
+"Dedicated to all the vamps, grave diggers, ghosts, ghouls & tormented souls"
+"... may you find Eternal Fun within :)"]}
+
+NavigationInfo {
+avatarSize [ 0.25, 1.75, 0.75 ]
+headlight TRUE
+speed 5
+type ["WALK","ANY"]
+visibilityLimit 1200 }
+
+DirectionalLight { direction -0.55 -0.55 -0.55 }
+DirectionalLight { direction 0.55 0.55 0.55 }
+DirectionalLight { direction -0.45 -0.45 -0.45 }
+DirectionalLight { direction 0.45 0.45 0.45 }
+
+DEF World Viewpoint { position 0 1.75 180 orientation 0 0 0 0 description "Hrafndal" }
+
+Background { groundAngle 1.57
+groundColor [ 0 0 0, 0 0 0, 0 0 0, ]
+skyAngle [ 0.05, 0.1, 1, 1.57 ]
+skyColor [ 1 0 0, 0.5 0 0.5, 0.5 0 05, 0.75 0 0.75, 1 0 0, ]}
+
+#hills
+Transform { translation -220 0 -220 children [
+Shape { appearance Appearance { material Material { specularColor 1 0 0 }
+texture ImageTexture { url "rock.jpg" }
+textureTransform TextureTransform { rotation 0.785 scale 8 16 }}
+geometry ElevationGrid { xDimension 24 xSpacing 25 zDimension 24 zSpacing 25
+height [
+49 49 34 39 45 61 72 79 77 73 65 55 54 51 44 34 35 35 38 38 37 36 35 35
+49 49 30 34 30 31 30 34 33 33 32 35 34 33 34 34 35 35 38 38 37 36 35 35
+45 45 0 0 0 0 0 0 0 20 16 0 0 0 0 0 0 0 0 0 0 0 33 33
+39 39 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 32 32
+40 40 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 30 30
+39 39 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 31 31
+20 20 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 31 31
+19 19 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 32 32
+30 30 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 33 33
+29 29 27 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 34 34
+32 32 25 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 35 35
+29 29 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 35 35
+30 30 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 36 36
+19 19 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 37 37
+20 20 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 37 37
+19 19 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 32 32
+20 20 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 31 31
+26 26 0 0 0 0 0 0 0 3 4 3 4 3 4 0 0 0 0 0 0 0 31 31
+30 30 0 0 0 0 0 4 3 4 4 4.2 4 4 4 3 4 0 0 0 0 0 32 32
+29 29 0 0 0 0 0 4 3 0 0 0 0 0 0 4 3 0 0 0 0 0 33 33
+30 30 0 0 0 0 3 4 0 0 0 0 0 0 0 0 3 4 0 0 0 0 33 33
+29 29 0 0 0 0 4 3 0 0 0 0 0 0 0 0 4 3 0 0 0 0 32 32
+31 31 29 30 29 31 29 20 24 23 25 24 26 25 27 26 28 27 29 28 30 29 31 31
+31 31 29 30 33 35 37 39 39 42 45 46 47 47 44 41 38 37 29 28 30 29 31 31 ]
+creaseAngle 3 }}
+]}
+#ground
+Transform { translation 40 0.5 40 children [
+Shape { appearance Appearance { material Material {}
+texture ImageTexture { url "ground.jpg" }
+textureTransform TextureTransform { rotation 0.785 scale 6 6 }}
+geometry Box { size 600 0.001 600 }}
+]}
+#water
+Group { children [
+Collision { collide FALSE children [
+Transform { translation 70 2 270 children [
+Shape { appearance Appearance { material Material { transparency 0.1 }
+texture ImageTexture { url "water.jpg" }
+textureTransform TextureTransform { scale 4 3 }}
+geometry Box { size 215 0.001 90 }}
+]}
+]}
+]}
+#the spires
+Transform { children [
+Transform { translation 30 0 200 children [
+DEF Spire Shape { appearance Appearance { material Material { diffuseColor 0.5 0.5 0.5 specularColor 1 0 0 }
+texture ImageTexture { url "rock.jpg" }
+textureTransform TextureTransform { scale 1 2 }}
+geometry Extrusion { creaseAngle 3 beginCap FALSE endCap FALSE solid FALSE
+crossSection [ -5 5, -5 -5, 5 -5, 5 5, -5 5, ]
+spine [ 0 0 0,  2 12 2,  -2 30 -2, 0 40 0, ]
+scale [ 1 1, 0.8 0.8, 0.4 0.4, 0 0, ]}}
+]}
+Transform { translation -50 0 235 scale 0.9 1 0.9 rotation 0 1.75 0 0.8 children USE Spire }
+Transform { translation 90 0 275 scale 0.5 1 0.5 rotation 0 1.75 0 -1.2 children USE Spire }
+Transform { translation 140 0 235 rotation 0 1.75 0 -0.5 children USE Spire }
+Transform { translation 0 0 215 scale 0.7 1 0.7 rotation 0 1.75 0 -1.4 children USE Spire }
+
+]}
