@@ -1,4 +1,28 @@
 export let homeDataHelper = {
+    "deepspace": {
+    "price": 100,
+    "description": "Deep Space - Make your home amongst the stars.",
+  },
+  "hrafndal": {
+    "price": 100,
+    "description": "Hrafndal - Discover a world of adventure and mystery.",
+  },
+  "lostworld": {
+    "price": 100,
+    "description": "The Lost World - Escape to a world waiting to be explored.",
+  },
+  "oceanopolis": {
+    "price": 100,
+    "description": "Oceanopolis - Experience a world inspired by the ocean.",
+  },
+  "paradiseisle": {
+    "price": 100,
+    "description": "Paradise Isle - Your very own island escape.",
+  },
+  "winter": {
+    "price": 100,
+    "description": "Winter Wonderland - Make your home in a magical winter setting.",
+  },
   "003": {
     "price": 160,
     "description": "Private and intimate. Lots of red brick. Beautiful dining room and cool pool table." +

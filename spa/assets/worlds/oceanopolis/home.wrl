@@ -1,0 +1,156 @@
+#VRML V2.0 utf8
+
+EXTERNPROTO BlaxxunZone [
+eventIn         MFNode   addEvents
+eventIn         MFNode   removeEvents
+eventIn         MFNode   addAvatars
+eventIn         MFNode   removeAvatars
+exposedField    MFNode   events
+exposedField    MFNode   avatars
+eventOut        MFNode   events_added
+eventOut        MFNode   events_removed
+eventOut        MFNode   avatars_added
+eventOut        MFNode   avatars_removed
+eventIn         SFInt32  set_myAvatarGesture
+eventIn         SFInt32  myAvatarGestureFromServer
+eventOut        SFInt32  myAvatarGesture_changed
+eventOut        SFInt32  myAvatarGestureToServer
+exposedField    MFString sendToChat
+exposedField    SFFloat  beamToDistance
+exposedField    MFString groupChatName
+exposedField    MFString groupChat
+] "/externprotos/shared_xite.wrl#BlaxxunZone"
+
+EXTERNPROTO SharedObject [
+exposedField SFVec3f translation
+exposedField SFRotation rotation
+exposedField MFNode children
+exposedField SFString name
+exposedField SFString id
+eventIn SFBool startMove
+eventOut SFBool isOver
+eventOut SFTime touchTime
+eventOut SFVec3f newPosition
+eventOut SFRotation newRotation
+] "/externprotos/shared_xite.wrl#SharedObject"
+
+EXTERNPROTO SharedEvent [
+exposedField   SFString	name
+exposedField   SFString	type
+eventIn	       SFTime   set_time
+eventOut       SFTime   timeToServer
+eventIn	       SFTime   timeFromServer
+eventOut       SFTime   time_changed
+] [ "/externprotos/shared_xite.wrl#SharedEvent" ]
+
+PROTO BlaxxunZone [#PROTO supplied by BLAXXUN
+eventIn         MFNode   addEvents
+eventIn         MFNode   removeEvents
+eventIn         MFNode   addAvatars
+eventIn         MFNode   removeAvatars
+exposedField    MFNode   events NULL
+exposedField    MFNode   avatars NULL
+exposedField    SFString myAvatarURL ""
+exposedField    SFString myAvatarName ""
+exposedField    SFFloat  number_avatars 0
+eventOut        MFNode   avatars_added
+eventOut        MFNode   avatars_removed
+exposedField    MFNode   avatarLOD []
+exposedField    MFFloat   avatarRange []
+]{
+Transform {
+addChildren IS addEvents
+removeChildren IS removeEvents
+children IS events
+}
+Transform {
+        addChildren IS addAvatars
+        removeChildren IS removeAvatars
+        children IS avatars
+}
+}# END BlaxxunZone
+
+DEF SharedZone BlaxxunZone {
+  events [
+
+   ]
+}
+
+DEF Scene Group {}
+
+
+WorldInfo { title "Oceanopolis" info ["(c) April 2026 by Morning.star"]}
+
+NavigationInfo {
+avatarSize [ 0.25, 1.75, 0.75 ]
+headlight TRUE
+speed 4
+type ["WALK","ANY"]
+visibilityLimit 1000 }
+
+DirectionalLight { direction -0.6 -0.6 -0.6 }
+DirectionalLight { direction 0.6 0.6 0.6 }
+DirectionalLight { direction -0.4 -0.4 -0.4 }
+DirectionalLight { direction 0.4 0.4 0.4 }
+
+DEF World Viewpoint { position 0 1.75 200 orientation 0 0 0 0  description "Oceanopolis" }
+
+Background { groundAngle 1.57
+groundColor [ 0.3 0.5 0.74, 0.3 0.6 0.82, ]
+skyAngle [ 0.05, 0.1, 1, 1.57 ]
+skyColor [ 0.31 0.31 0.54, 0.31 0.31 0.54, 0.31 0.31 0.54, 0.51 0.51 0.74, 0.65 0.73 0.84 ]}
+
+#land
+Transform { translation -220 0 -220 children [
+Shape { appearance Appearance { material Material {}
+texture ImageTexture { url "oceanopolis.jpg" }}
+geometry ElevationGrid { xDimension 24 xSpacing 24 zDimension 24 zSpacing 24
+height [
+-2.4 -2 -2 -2 -2 -2 -2 -2 -2 -2 -2 -2 -2 -2 -2 -2 -2 -2 -2 -2 -2 -2 -2 -2.4
+-2 -0.5 -0.65 -0.5 -0.5 -0.65 -0.75 -0.5 -0.5 -0.65 -0.75 -0.85 -0.5 -0.65 -0.5 -0.5 -0.75 -0.65 -0.5 -0.85 -0.85 -0.65 -0.5 -2
+-2 -0.5 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.5 -2
+-2 -0.5 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.75 -2
+-2 -0.75 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.5 -2
+-2 -0.75 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.75 -2
+-2 -0.5 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.75 -2
+-2 -0.85 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.5 -2
+-2 -0.75 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.85 -2
+-2 -0.85 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.85 -2
+-2 -0.5 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.5 -2
+-2 -0.5 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.5 -2
+-2 -0.75 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.5 -2
+-2 -0.75 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.75 -2
+-2 -0.5 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.75 -2
+-2 -0.65 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.5 -2
+-2 -0.75 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.75 -2
+-2 -0.5 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.75 -2
+-2 -0.5 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.5 -2
+-2 -0.5 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.85 -2
+-2 -0.85 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.85 -2
+-2 -0.85 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.5 -2
+-2 -0.5 -0.65 -0.75 -0.5 -0.65 -0.5 -0.85 -0.75 -0.65 -0.75 -0.5 -0.5 -0.65 -0.5 -0.85 -0.75 -0.65 -0.5 -0.5 -0.75 -0.65 -0.5 -2
+-2.4 -2 -2 -2 -2 -2 -2 -2 -2 -2 -2 -2 -2 -2 -2 -2 -2 -2 -2 -2 -2 -2 -2 -2.4 ]
+creaseAngle 3 }}
+]}
+#water
+Group { children [
+Collision { collide FALSE children [
+Transform { translation 0 0 0 children [
+Shape { appearance Appearance { material Material { transparency 0.2 }
+texture ImageTexture { url "water2.jpg" }
+textureTransform TextureTransform { scale 25 25 }}
+geometry Extrusion { beginCap FALSE endCap TRUE solid FALSE
+crossSection [ -250 250, -250 -250, 250 -250, 250 250, -250 250, ]
+spine [ 0 -0.45 0, 0 -0.45 0, ]
+scale [ 3 3, 3 3, ]}}
+]}
+]}
+]}
+#ground under water
+Transform { translation 0 0 0 children [
+Shape { appearance Appearance { material Material { transparency 1 }}
+geometry Extrusion { beginCap FALSE endCap FALSE solid FALSE
+crossSection [ -500 500, -500 -500, 500 -500, 500 500, -500 500, ]
+spine [ 0 -1.8 0, 0 -0.5 0, ]
+scale [ 2 2, 0 0, ]}}
+]}

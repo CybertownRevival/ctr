@@ -1,0 +1,175 @@
+#VRML V2.0 utf8
+
+EXTERNPROTO BlaxxunZone [
+eventIn         MFNode   addEvents
+eventIn         MFNode   removeEvents
+eventIn         MFNode   addAvatars
+eventIn         MFNode   removeAvatars
+exposedField    MFNode   events
+exposedField    MFNode   avatars
+eventOut        MFNode   events_added
+eventOut        MFNode   events_removed
+eventOut        MFNode   avatars_added
+eventOut        MFNode   avatars_removed
+eventIn         SFInt32  set_myAvatarGesture
+eventIn         SFInt32  myAvatarGestureFromServer
+eventOut        SFInt32  myAvatarGesture_changed
+eventOut        SFInt32  myAvatarGestureToServer
+exposedField    MFString sendToChat
+exposedField    SFFloat  beamToDistance
+exposedField    MFString groupChatName
+exposedField    MFString groupChat
+] "/externprotos/shared_xite.wrl#BlaxxunZone"
+
+EXTERNPROTO SharedObject [
+exposedField SFVec3f translation
+exposedField SFRotation rotation
+exposedField MFNode children
+exposedField SFString name
+exposedField SFString id
+eventIn SFBool startMove
+eventOut SFBool isOver
+eventOut SFTime touchTime
+eventOut SFVec3f newPosition
+eventOut SFRotation newRotation
+] "/externprotos/shared_xite.wrl#SharedObject"
+
+EXTERNPROTO SharedEvent [
+exposedField   SFString	name
+exposedField   SFString	type
+eventIn	       SFTime   set_time
+eventOut       SFTime   timeToServer
+eventIn	       SFTime   timeFromServer
+eventOut       SFTime   time_changed
+] [ "/externprotos/shared_xite.wrl#SharedEvent" ]
+
+PROTO BlaxxunZone [#PROTO supplied by BLAXXUN
+eventIn         MFNode   addEvents
+eventIn         MFNode   removeEvents
+eventIn         MFNode   addAvatars
+eventIn         MFNode   removeAvatars
+exposedField    MFNode   events NULL
+exposedField    MFNode   avatars NULL
+exposedField    SFString myAvatarURL ""
+exposedField    SFString myAvatarName ""
+exposedField    SFFloat  number_avatars 0
+eventOut        MFNode   avatars_added
+eventOut        MFNode   avatars_removed
+exposedField    MFNode   avatarLOD []
+exposedField    MFFloat   avatarRange []
+]{
+Transform {
+addChildren IS addEvents
+removeChildren IS removeEvents
+children IS events
+}
+Transform {
+        addChildren IS addAvatars
+        removeChildren IS removeAvatars
+        children IS avatars
+}
+}# END BlaxxunZone
+
+DEF SharedZone BlaxxunZone {
+  events [
+
+   ]
+}
+
+DEF Scene Group {}
+
+WorldInfo { title "Deep Space" info ["(c) April 2026 by Morning.star"
+"Dedicated to those who call the entire Universe home & love, respect & appreciate all of it, especially its ever-changing, wonder-filled nature" ]}
+
+NavigationInfo {
+avatarSize [ 0.25, 1.75, 0.75 ]
+headlight TRUE
+speed 5
+type ["WALK","ANY"]
+visibilityLimit 1200 }
+
+DirectionalLight { direction -0.6 -0.6 -0.6 }
+DirectionalLight { direction 0.6 0.6 0.6 }
+DirectionalLight { direction -0.4 -0.4 -0.4 }
+DirectionalLight { direction 0.4 0.4 0.4 }
+
+Background { skyAngle [ 1.57 ]
+skyColor[ 0 0 0, 0 0 0, 0 0 0, ]
+groundAngle [ 1.57 ]
+groundColor[ 0 0 0, 0 0 0, 0 0 0, ]}
+
+DEF World Viewpoint { position 0 1.75 28 orientation 0 0 0 0 description "Deep Space" }
+
+#main ground
+Transform { translation 0 0 0 children [
+Shape { appearance Appearance { material Material { transparency 1 }}
+geometry Extrusion { beginCap FALSE endCap TRUE solid FALSE
+crossSection [
+1 0, 0.92 -0.38, 0.71 -0.71, 0.38 -0.92, 0 -1, -0.38 -0.92, -0.71 -0.71, -0.92 -0.38,
+-1 0, -0.92 0.38, -0.71 0.71, -0.38 0.92, 0 1, 0.38 0.92, 0.71 0.71, 0.92 0.38, 1 0, ]
+spine [ 0 -60 0, 0 -60 0, 0 -50 0, 0 -10 0, 0 -1 0, 0 0 0, ]
+scale [ 520 520, 240 240, 200 200, 120 120, 100 100, 30 30, ]}}
+]}
+#bottomandtopofbg
+Transform { translation 0 0 0 children [
+Shape { appearance Appearance { material Material {}
+texture ImageTexture { url "deepspace.gif" }
+textureTransform TextureTransform { scale 1 2 }}
+geometry Extrusion { beginCap FALSE endCap TRUE solid FALSE
+crossSection [
+1 0, 0.92 -0.38, 0.71 -0.71, 0.38 -0.92, 0 -1, -0.38 -0.92, -0.71 -0.71, -0.92 -0.38,
+-1 0, -0.92 0.38, -0.71 0.71, -0.38 0.92, 0 1, 0.38 0.92, 0.71 0.71, 0.92 0.38, 1 0, ]
+spine [ 0 -250 0, 0 -250 0, ]
+scale [ 520 520, 520 520, ]}}
+]}
+Transform { translation 0 0 0 children [
+Shape { appearance Appearance { material Material {}
+texture ImageTexture { url "deepspace.gif" }
+textureTransform TextureTransform { scale 1 2 }}
+geometry Extrusion { beginCap TRUE endCap FALSE solid FALSE
+crossSection [
+1 0, 0.92 -0.38, 0.71 -0.71, 0.38 -0.92, 0 -1, -0.38 -0.92, -0.71 -0.71, -0.92 -0.38,
+-1 0, -0.92 0.38, -0.71 0.71, -0.38 0.92, 0 1, 0.38 0.92, 0.71 0.71, 0.92 0.38, 1 0, ]
+spine [ 0 250 0, 0 250 0, ]
+scale [ 520 520, 520 520, ]}}
+]}
+#background
+Transform { translation 0 0 0 children [
+Shape { appearance Appearance { material Material {}
+texture ImageTexture { url "deepspace.gif" }
+textureTransform TextureTransform { scale 4 2 }}
+geometry Extrusion { creaseAngle 3 beginCap FALSE endCap FALSE solid FALSE
+crossSection [
+1 0, 0.92 -0.38, 0.71 -0.71, 0.38 -0.92, 0 -1, -0.38 -0.92, -0.71 -0.71, -0.92 -0.38,
+-1 0, -0.92 0.38, -0.71 0.71, -0.38 0.92, 0 1, 0.38 0.92, 0.71 0.71, 0.92 0.38, 1 0, ]
+spine [ 0 -250 0, 0 250 0, ]
+scale [ 500 500, 500 500, ]}}
+]}
+#ENTRY PLATFORM
+Transform { translation 0 0 0 children [
+Shape { appearance Appearance { material Material { emissiveColor 0 0 0 }
+texture ImageTexture { url "metal.jpg" }
+textureTransform TextureTransform { scale 60 60 }}
+geometry Extrusion { beginCap FALSE endCap TRUE solid FALSE
+crossSection [
+1 0, 0.92 -0.38, 0.71 -0.71, 0.38 -0.92, 0 -1, -0.38 -0.92, -0.71 -0.71, -0.92 -0.38,
+-1 0, -0.92 0.38, -0.71 0.71, -0.38 0.92, 0 1, 0.38 0.92, 0.71 0.71, 0.92 0.38, 1 0, ]
+spine [ 0 0 0, 0 0 0, ]
+scale [ 30 30, 30 30, ]}}
+]}
+#rim
+Group { children [
+Collision { collide FALSE children [
+Transform { translation 0 0.01 0 scale 30 30 30 children [
+Shape { appearance Appearance { material Material { diffuseColor 0.05 0.05 0.05 specularColor 0 0 1 }}
+geometry Extrusion { creaseAngle 3 beginCap FALSE endCap FALSE solid TRUE
+crossSection [
+1 0, 0.92 -0.38, 0.71 -0.71, 0.38 -0.92, 0 -1, -0.38 -0.92, -0.71 -0.71, -0.92 -0.38,
+-1 0, -0.92 0.38, -0.71 0.71, -0.38 0.92, 0 1, 0.38 0.92, 0.71 0.71, 0.92 0.38, 1 0, ]
+spine [
+1 0 0, 0.92 0 -0.38, 0.71 0 -0.71, 0.38 0 -0.92, 0 0 -1, -0.38 0 -0.92, -0.71 0 -0.71, -0.92 0 -0.38,
+-1 0 0, -0.92 0 0.38, -0.71 0 0.71, -0.38 0 0.92, 0 0 1, 0.38 0 0.92, 0.71 0 0.71, 0.92 0 0.38, 1 0 0, ]
+scale [ 0.006 0.006, 0.006 0.006, ]}}
+]}
+]}
+]}
