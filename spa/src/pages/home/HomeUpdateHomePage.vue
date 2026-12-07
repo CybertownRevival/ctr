@@ -81,8 +81,8 @@
             </div>
             <div></div>
 
-            <template v-for="(item,key) in homeData" >
-              <div>
+            <template v-for="(item,key) in homeData">
+              <div v-if="!item.blankWorld" :key="key">
                 <input type="radio" :value="key" v-model="home3d" class="mr-3"/>
                 <img :src="'/assets/img/homes/Picon3D' + key + '.gif'" /><br />
                 Price: <strong>{{ item.price }}cc</strong>
@@ -93,7 +93,26 @@
             </template>
           </div>
 
+          <hr class="my-5" />
 
+      <h3 class="font-bold mb-3">Build Your Own Home</h3>
+
+      <p class="mb-3">
+        These worlds contain no pre-built structures, giving residents
+        complete creative freedom to design, construct and personalise
+        their own unique home or world.
+      </p>
+
+      <div class="grid grid-cols-2 gap-5">
+       <template v-for="(item,key) in homeData">
+          <div v-if="item.blankWorld" :key="key">
+           <p class="font-bold mb-2">{{ item.name }}</p>
+           <input type="radio" :value="key" v-model="home3d" class="mr-3"/>
+           <img :src="'/assets/img/homes/Picon3D' + key + '.gif'" /><br />
+            Price: <strong>{{ item.price }}cc</strong>
+          </div>
+         </template>
+      </div>
           <div v-if="showError" class="text-center text-red-500">{{ error }}</div>
 
           <div class="text-center">
