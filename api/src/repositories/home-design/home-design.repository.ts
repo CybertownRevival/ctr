@@ -8,6 +8,30 @@ export class HomeDesignRepository {
 
   private homeDesigns: HomeDesign[] = [
     {
+      'id': 'deepspace',
+      'price': 100,
+    },
+    {
+      'id': 'hrafndal',
+      'price': 100,
+    },
+    {
+      'id': 'lostworld',
+      'price': 100,
+    },
+    {
+      'id': 'oceanopolis',
+      'price': 100,
+    },
+    {
+      'id': 'paradiseisle',
+      'price': 100,
+    },
+    {
+      'id': 'winter',
+      'price': 100,
+    },
+    {
       'id': '003',
       'price': 160,
     },
