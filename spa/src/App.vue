@@ -63,8 +63,11 @@
             </div>
             <div class="flex flex-col items-center"
                  v-if="$store.data.place.slug === 'flyby'">
-              <img src="/assets/img/place/flyby/mayor.jpg" alt="Flyby, Cybertown Mayor" />
-              <img src="/assets/img/place/flyby/flypan.jpg" alt="Steve Kash, Flyby, 1951-2003" />
+              <img
+                  src="/assets/img/place/flyby/flypan.jpg"
+                  alt="Steve Kash, Flyby, 1951-2003"
+                  style="width:125px; height:100px;"
+              />
             </div>
             <div class="flex justify-center">
               <div class="menu">
