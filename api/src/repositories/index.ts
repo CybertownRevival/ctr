@@ -24,3 +24,4 @@ export * from './virtual_pet/virtual-pet.repository';
 export * from './news/news.repository';
 export * from './live-event/live-event.repository';
 export * from './fundbox/fundbox.repository';
+export * from './outlands/outlands.repository';

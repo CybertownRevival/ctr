@@ -1,0 +1,2565 @@
+#VRML V2.0 utf8
+
+#Inline{url"./no_cache/temp.wrl"}
+
+#BASE 1 turret
+   #Turret{position -20.17 9.75 54.15 inlinePosition 0 id 0}
+
+#BASE 2 turret
+   #Turret{ position 19.94 9.5 54.15 inlinePosition 0 0 0 id 0}
+   #Turret{ position  -20.17 9.5 54.15 inlinePosition 0 0 0 id 0}
+
+#BASE 3 turrets
+   #Turret{ position 19.94 9.5 54.15 inlinePosition 0 0 0 id 0}
+   #Turret{ position -20.17 9.5 54.15 inlinePosition 0 0 0 id 0}
+   #Turret{ position -54.47 9.5 22.18 inlinePosition 0 0 0 id 0}
+   #Turret{ position 54.19 9.5 22.32 inlinePosition 0 0 0 id 0}
+
+
+#need:
+
+  #HUD interface
+    #Ammo Count?
+
+  #Handling for multiple chat locations  is disabled
+
+
+
+EXTERNPROTO HUD[
+field SFVec3f bboxSize
+field SFVec3f bboxCenter
+exposedField MFNode children
+eventIn MFNode addChildren
+eventIn MFNode removeChildren
+] "/externprotos/nodes_xite.wrl#HUD"
+
+PROTO SharedEvent [
+field SFBool local FALSE
+exposedField SFString   name    "event"  
+exposedField SFString   type    "SFTime" 
+eventIn SFBool  boolFromServer    eventIn SFColor colorFromServer
+eventIn SFFloat floatFromServer   eventIn SFInt32 int32FromServer
+eventIn SFRotation rotationFromServer 
+eventIn SFString stringFromServer eventIn SFTime timeFromServer
+eventIn SFVec2f vec2fFromServer   eventIn SFVec3f vec3fFromServer  
+eventOut SFBool boolToServer      eventOut SFColor colorToServer  
+eventOut SFFloat floatToServer    eventOut SFInt32 int32ToServer  
+eventOut SFRotation rotationToServer  
+eventOut SFString stringToServer  eventOut SFTime timeToServer  
+eventOut SFVec2f vec2fToServer    eventOut SFVec3f vec3fToServer  
+eventIn SFBool  set_bool    eventIn SFColor set_color  
+eventIn SFFloat set_float   eventIn SFInt32 set_int32  
+eventIn SFRotation set_rotation  
+eventIn SFString set_string eventIn SFTime set_time  
+eventIn SFVec2f set_vec2f   eventIn SFVec3f set_vec3f  
+eventOut SFBool bool_changed     eventOut SFColor color_changed  
+eventOut SFFloat float_changed   eventOut SFInt32 int32_changed  
+eventOut SFRotation rotation_changed  
+eventOut SFString string_changed eventOut SFTime  time_changed  
+eventOut SFVec2f vec2f_changed   eventOut SFVec3f vec3f_changed  
+]{ 
+Script {
+field SFBool local IS local 
+#eventIn SFString set_name IS set_name  eventIn SFString set_type IS set_type eventOut SFString name_changed IS name_changed                                       eventOut SFString  type_changed IS type_changed
+eventIn SFBool    boolFromServer      IS boolFromServer 
+eventIn SFColor   colorFromServer     IS colorFromServer 
+eventIn SFFloat   floatFromServer     IS floatFromServer 
+eventIn SFInt32   int32FromServer     IS int32FromServer 
+eventIn SFRotation rotationFromServer IS rotationFromServer 
+eventIn SFString  stringFromServer    IS stringFromServer 
+eventIn SFTime    timeFromServer      IS timeFromServer 
+eventIn SFVec2f   vec2fFromServer     IS vec2fFromServer 
+eventIn SFVec3f   vec3fFromServer     IS vec3fFromServer 
+eventOut SFBool    boolToServer      IS boolToServer 
+eventOut SFColor   colorToServer     IS colorToServer 
+eventOut SFFloat   floatToServer     IS floatToServer 
+eventOut SFInt32   int32ToServer     IS int32ToServer 
+eventOut SFRotation rotationToServer IS rotationToServer 
+eventOut SFString  stringToServer    IS stringToServer 
+eventOut SFTime    timeToServer      IS timeToServer 
+eventOut SFVec2f   vec2fToServer     IS vec2fToServer 
+eventOut SFVec3f   vec3fToServer     IS vec3fToServer
+eventIn SFBool    set_bool    IS set_bool 
+eventIn SFColor   set_color   IS set_color 
+eventIn SFFloat   set_float   IS set_float 
+eventIn SFInt32   set_int32   IS set_int32 
+eventIn SFRotation set_rotation IS set_rotation 
+eventIn SFString  set_string  IS set_string 
+eventIn SFTime    set_time    IS set_time 
+eventIn SFVec2f   set_vec2f   IS set_vec2f 
+eventIn SFVec3f   set_vec3f   IS set_vec3f
+eventOut SFBool    bool_changed      IS bool_changed 
+eventOut SFColor   color_changed     IS color_changed 
+eventOut SFFloat   float_changed     IS float_changed 
+eventOut SFInt32   int32_changed     IS int32_changed 
+eventOut SFRotation rotation_changed IS rotation_changed 
+eventOut SFString  string_changed    IS string_changed 
+eventOut SFTime    time_changed      IS time_changed 
+eventOut SFVec2f   vec2f_changed     IS vec2f_changed 
+eventOut SFVec3f   vec3f_changed     IS vec3f_changed 
+url "vrmlscript: 
+function set_name(value, time) { name_changed = value; } 
+function set_type(value, time) { type_changed = value; } 
+function boolFromServer (value, time) { bool_changed = value; } 
+function colorFromServer (value, time) { color_changed = value; } 
+function floatFromServer (value, time) { float_changed = value; } 
+function int32FromServer (value, time) { int32_changed = value; } 
+function rotationFromServer (value, time) {rotation_changed = value; } 
+function stringFromServer (value, time) { string_changed = value; } 
+function timeFromServer (value, time) { time_changed = time; } 
+function vec2fFromServer (value, time) { vec2f_changed = value; } 
+function vec3fFromServer (value, time) { vec3f_changed = value; } 
+function set_bool (value, time) {boolToServer = value;if(local){boolFromServer(value,time);}} 
+function set_color (value, time) { colorToServer = value;if(local){colorFromServer(value,time);}} 
+function set_float (value, time) {floatToServer = value; if(local){floatFromServer(value,time);}} 
+function set_int32 (value, time) {int32ToServer = value; if(local){int32FromServer(value,time);}} 
+function set_rotation (value, time) {rotationToServer = value;if(local){rotationFromServer(value,time);}} 
+function set_string (value, time) {stringToServer = value;if(local){stringFromServer(value,time);}} 
+function set_time (value, time) {timeToServer = value;if(local){timeFromServer(value,time);}} 
+function set_vec2f (value, time) {vec2fToServer = value;if(local){vec2fFromServer(value,time);}} 
+function set_vec3f (value, time) {vec3fToServer = value;if(local){vec3fFromServer(value,time);}} 
+"}
+}
+
+PROTO BlaxxunZone [ 
+eventIn         MFNode   addEvents 
+eventIn         MFNode   removeEvents 
+eventIn         MFNode   addAvatars 
+eventIn         MFNode   removeAvatars 
+exposedField    MFNode   events []
+exposedField    MFNode   avatars []
+eventOut        MFNode   events_added 
+eventOut        MFNode   events_removed 
+eventOut        MFNode   avatars_added 
+eventOut        MFNode   avatars_removed
+eventIn         SFString set_myAvatarURL 
+eventOut        SFString myAvatarURL_changed 
+eventIn         SFInt32  set_myAvatarGesture 
+eventIn         SFInt32  myAvatarGestureFromServer 
+exposedField	 SFNode   beamToViewpoint NULL
+eventOut        SFInt32  myAvatarGesture_changed 
+eventOut        SFInt32  myAvatarGestureToServer 
+exposedField    MFNode   avatarLOD []
+exposedField    MFFloat  avatarRange []
+exposedField    MFString sendToChat ""
+exposedField    SFFloat  beamToDistance 3
+exposedField    MFString groupChatName ""
+exposedField    MFString groupChat ""
+exposedField    SFString myAvatarName ""
+eventIn         MFNode   addObjects 
+eventIn         MFNode   removeObjects 
+eventOut        MFNode   objects_added 
+eventOut        MFNode   objects_removed
+]
+{
+Group {
+}
+DEF S Script {
+ eventIn MFNode addEvents IS addEvents
+ eventIn MFNode removeEvents IS removeEvents
+ eventIn MFNode addAvatars IS addAvatars
+ eventIn MFNode removeAvatars IS removeAvatars 
+ eventIn MFNode addObjects IS addObjects
+ eventIn MFNode removeObjects IS removeObjects 
+ eventIn SFString set_myAvatarURL IS set_myAvatarURL
+ eventOut MFNode events_added IS events_added
+ eventOut MFNode events_removed IS events_removed
+ eventOut MFNode avatars_added IS avatars_added
+ eventOut MFNode avatars_removed IS avatars_removed
+ eventOut MFNode objects_added IS objects_added
+ eventOut MFNode objects_removed IS objects_removed
+ eventIn         SFInt32  set_myAvatarGesture IS set_myAvatarGesture
+ eventIn         SFInt32  myAvatarGestureFromServer IS myAvatarGestureFromServer
+ eventOut        SFInt32  myAvatarGesture_changed IS myAvatarGesture_changed
+ eventOut        SFInt32  myAvatarGestureToServer IS myAvatarGestureToServer
+ eventOut		 SFString myAvatarURL_changed IS myAvatarURL_changed
+ exposedField    MFString sendToChat IS sendToChat
+ exposedField    SFFloat  beamToDistance  IS beamToDistance  
+ exposedField    MFString groupChatName  IS groupChatName  
+ exposedField    MFString groupChat  IS groupChat  
+url "vrmlscript:
+ function addEvents(value, time) { events_added = value; }
+ function addAvatars(value, time) { avatars_added = value; }
+ function addObjects(value, time) { objects_added = value; }
+ function removeEvents(value, time) { events_removed = value; }
+ function removeAvatars(value, time) { avatars_removed = value; }
+ function removeObjects(value, time) { objects_removed = value; }
+ function set_myAvatarGesture(value, time) { myAvatarGestureToServer = value; }
+ function myAvatarGestureFromServer(value, time) { myAvatarGesture_changed = value; }
+ function set_myAvatarURL(value, time) { myAvatarURL_changed = value; }
+"
+}
+}# END BlaxxunZone
+
+
+DEF back Background {
+  skyAngle	[ 1, 1.57 ]
+  skyColor	[ 0 0 0,0.2 0 0.6,0.7 0.5 0 ]
+}
+
+############################
+#Place holder for terrain -- geometry to grab Scene{} access, hit ref, and avatar ref
+############################
+
+ Shape{appearance Appearance{material Material{transparency 1}}geometry IndexedFaceSet{coord Coordinate{point[-1 0 1,1 0 1,1 0 -1,-1 0 -1]}coordIndex[0,1,2,3,-1]}}
+
+
+
+############################
+#SharedZone
+############################
+
+
+
+DEF battle_view Viewpoint{
+#   description "battle view" 
+   position 0 -1000 0 
+   jump FALSE
+}
+
+DEF battle_nav NavigationInfo{
+ avatarSize      [0.25, 1.55, 0.75]
+ headlight       FALSE
+ visibilityLimit 500
+ speed 5
+}
+
+DEF battle_position TimeSensor{cycleInterval 1 loop FALSE enabled TRUE}
+
+DEF beamDisable Script{eventIn SFBool set_bind}
+DEF beamTo Viewpoint{}
+
+DEF SharedZone BlaxxunZone{
+
+beamToViewpoint USE beamDisable
+
+events[
+
+DEF beamer_event    SharedEvent{name "BeamerEvent"}
+DEF repulsor_event  SharedEvent{name "RepulsorEvent"}
+DEF aapd_event      SharedEvent{name "AapdEvent"}
+DEF beamOut_event   SharedEvent{name "BeamOutEvent"}
+
+DEF turret_lock_0   SharedEvent{name "turretlock_0"}
+DEF turret_motion_0 SharedEvent{name "turretMotion0"}
+
+DEF turret_lock_1   SharedEvent{name "turretlock_1"}
+DEF turret_motion_1 SharedEvent{name "turretMotion1"}
+
+DEF turret_lock_2   SharedEvent{name "turretlock_2"}
+DEF turret_motion_2 SharedEvent{name "turretMotion2"}
+
+DEF turret_lock_3   SharedEvent{name "turretlock_3"}
+DEF turret_motion_3 SharedEvent{name "turretMotion3"}
+
+DEF turret_lock_4   SharedEvent{name "turretlock_4"}
+DEF turret_motion_4 SharedEvent{name "turretMotion4"}
+
+DEF turret_lock_5   SharedEvent{name "turretlock_5"}
+DEF turret_motion_5 SharedEvent{name "turretMotion5"}
+
+DEF turret_lock_6   SharedEvent{name "turretlock_6"}
+DEF turret_motion_6 SharedEvent{name "turretMotion6"}
+
+DEF turret_lock_7   SharedEvent{name "turretlock_7"}
+DEF turret_motion_7 SharedEvent{name "turretMotion7"}
+
+DEF turret_lock_8   SharedEvent{name "turretlock_8"}
+DEF turret_motion_8 SharedEvent{name "turretMotion8"}
+
+DEF turret_lock_9   SharedEvent{name "turretlock_9"}
+DEF turret_motion_9 SharedEvent{name "turretMotion9"}
+]}
+
+
+############################
+#0
+############################
+
+HUD{
+children[ Transform{ scale 4 4 4 children[
+
+############################
+#Messages
+############################
+
+Transform{
+translation 0 .05 -.2
+rotation 0 1 0 0
+children[
+
+Shape{
+appearance Appearance{material Material{diffuseColor 0 0 0 emissiveColor 1 .5 0 specularColor 0 0 0}}
+geometry DEF message Text{
+fontStyle FontStyle{
+ family "SANS"
+ style "BOLD"
+ justify "MIDDLE"
+ size .02
+}
+string ""
+}}
+
+]}
+
+############################
+#CrossHairs
+############################
+Transform{ translation 0 0 -.1  scale .1 .1 .1children[
+
+Transform {
+children Shape {
+appearance Appearance {material Material {emissiveColor 1 .35 0 diffuseColor 1 .35 0 specularColor 1 .35 0}}
+geometry IndexedFaceSet {coord Coordinate {point [0 -.93 0, 0 -1.07 0, -.005 -.995 0, .005 -.995 0, -.005 -1.005 0, .005 -1.005 0, .04 -1 0, -.04 -1 0,]}coordIndex [ 2 4 7 -1, 5 3 6 -1, 3 2 0 -1, 4 5 1 -1,] solid FALSE}
+}translation 0 1 0}
+Transform {
+children Shape {
+appearance Appearance {material Material {emissiveColor .278329 1 .17888 diffuseColor .278329 1 .17888 specularColor .278329 1 .17888}}
+geometry IndexedFaceSet {coord Coordinate {point [.05 -1 0, .06 -1 0, .05 -1.03 0, .04 -1.03 0, .04 -.97 0,.05 -.97 0, -.06 -1 0, -.05 -.97 0, -.04 -.97 0, -.05 -1 0,-.05 -1.03 0, -.04 -1.03 0,]}coordIndex [0 1 2 3 -1, 4 5 1 0 -1, 6 7 8 9 -1, 10 6 9 11 -1,]solid FALSE}
+}translation 0 1 0}
+
+]}
+
+############################
+#Weapon Holder
+############################
+
+Transform{ translation 0 -.2 -.35 rotation 0 1 .075 3.142 children[
+DEF weapon Inline{url""}
+]}
+
+############################
+#Ammo Count and Map toggle
+############################
+Transform{ translation 0 0 0 children[
+
+]}
+
+############################
+#Backstop -- set translation to set weapon range and back up repulsor move
+############################
+Transform{ translation 0 0 -100 children[
+Shape{
+appearance Appearance{material Material{transparency 1}}
+geometry IndexedFaceSet{coord Coordinate{point[-1 1 0,-1 -1 0,1 -1 0,1 1 0,]}coordIndex[0,1,2,3,-1]}
+}
+]}
+
+Sound{
+spatialize FALSE
+source DEF beam_sound AudioClip{
+ url "./beam.wav"
+}}
+
+Sound{
+spatialize FALSE
+source DEF rep_sound AudioClip{
+ url "./repulsor.wav"
+}}
+
+]}]} #END HUD
+
+Shape{
+appearance Appearance{material Material{transparency 1}}
+geometry Cylinder{height 500 radius 10000 bottom FALSE top FALSE}
+}
+
+############################
+#Weapon fire geometry and interps
+############################
+
+DEF we_clock TimeSensor{cycleInterval .1 loop FALSE enabled TRUE}
+DEF we_interp PositionInterpolator{key[0,1] keyValue[0 0 0,0 0 0]}
+DEF we_scale  PositionInterpolator{key[0,.9,1] keyValue[1 1 .01,5 5 5,1 1 1]}
+
+DEF we_obj Transform{ translation 0 0 0 children[
+Collision{
+collide FALSE
+children[
+
+DEF we_obj2 Transform{ translation 0 0 0 
+children DEF we_switch Switch{
+whichChoice -1
+choice[
+
+DEF round Switch{
+choice[
+ 
+ Shape {
+ appearance Appearance {  texture ImageTexture {url "./weapons/beamer.png"}}
+ geometry IndexedFaceSet {coord Coordinate {point [0 0 .1, -.2 .08 0, -.09 .2 0, -.2 -.08 0, -.09 -.2 0, .09 -.2 0,.2 -.08 0, .2 .08 0, .09 .2 0,]}coordIndex [1 2 0 -1, 3 0 4 -1, 6 5 0 -1, 8 7 0 -1, 0 7 6 -1, 0 3 1 -1, 4 0 5 -1, 0 2 8 -1,]ccw FALSE creaseAngle 3.14159}
+ }
+
+ Shape {
+ appearance Appearance { texture ImageTexture {url "./weapons/repulsor.gif"}}
+ geometry IndexedFaceSet {coord Coordinate {point [0 0 .1, -.2 .08 0, -.09 .2 0, -.2 -.08 0, -.09 -.2 0, .09 -.2 0,.2 -.08 0, .2 .08 0, .09 .2 0,]}coordIndex [1 2 0 -1, 3 0 4 -1, 6 5 0 -1, 8 7 0 -1, 0 7 6 -1, 0 3 1 -1, 4 0 5 -1, 0 2 8 -1,]ccw FALSE creaseAngle 3.14159}
+ }
+
+ Shape{
+ appearance Appearance{ material Material{diffuseColor .3 .8 .2 specularColor .5 .5 1}}
+ geometry Sphere{radius .15}
+ }
+
+]}
+
+]} #END switch
+}  #END obj2 Transform
+]} #END collision
+]} #END obj Transform
+
+ROUTE we_scale.value_changed TO we_obj2.set_scale
+
+
+############################
+#Repulsor Interps
+############################
+
+DEF rep_clock TimeSensor{cycleInterval 1 loop FALSE enabled TRUE}
+DEF rep_interp PositionInterpolator{key[0,1] keyValue[0 0 0,0 0 0]}
+
+DEF repO_clock TimeSensor{cycleInterval .23 loop TRUE enabled TRUE}
+DEF repO_interp OrientationInterpolator{ key[0,.5,1] keyValue[ 0 1 0 0,0 1 0 3.142,0 1 0 6.284]}
+DEF repO_script Script{
+eventIn SFBool  set_active
+eventOut SFTime startTime_changed
+eventOut SFTime stopTime_changed
+url"vrmlscript:
+function set_active(v,t){ if(v){ startTime_changed = t; stopTime_changed = t+1;} else{return;}}
+function initialize(){stopTime_changed = Browser.getTime() - 1;}
+"}
+ROUTE rep_clock.isActive            TO repO_script.set_active
+ROUTE repO_script.startTime_changed TO repO_clock.set_startTime
+ROUTE repO_script.stopTime_changed  TO repO_clock.set_stopTime
+ROUTE repO_clock.fraction_changed   TO repO_interp.set_fraction
+ROUTE repO_interp.value_changed     TO battle_view.set_orientation
+ROUTE rep_clock.fraction_changed    TO rep_interp.set_fraction
+ROUTE rep_interp.value_changed      TO battle_view.set_position
+
+############################
+#BeamOut animation
+############################
+
+DEF beam_delay TimeSensor{cycleInterval 1 loop FALSE enabled TRUE}
+
+DEF beam_trans Transform{
+children DEF beam_switch Switch{
+whichChoice -1
+choice[
+
+Collision{
+collide FALSE
+children[
+DEF beamO_trans Transform{translation 0 -.75 0
+children[
+
+Sound{
+ spatialize TRUE
+ maxBack 600
+ maxFront 600
+ minBack  30
+ minFront 30
+ intensity 4
+ source DEF beamout_sound AudioClip{
+  url "./beamout.wav"
+ }
+}
+
+Shape{
+appearance Appearance{texture ImageTexture{url"./weapons/beamout.gif"} textureTransform TextureTransform{scale 1 2} material Material{diffuseColor .8 .2 1 transparency .5}}
+geometry Cylinder{height 2 radius 1 top FALSE bottom FALSE}
+}
+]}
+]}
+
+]} #END Switch
+}  #END Transform
+DEF beam_clock TimeSensor{cycleInterval 7 loop FALSE enabled TRUE}
+DEF beamO_clock TimeSensor{cycleInterval .2 loop TRUE enabled TRUE}
+DEF beamO_interp OrientationInterpolator{ key[0,.5,1] keyValue[ 0 1 0 0,0 1 0 3.142,0 1 0 6.284]}
+
+DEF beamO_script Script{
+eventIn SFBool set_active
+eventOut SFInt32 choice_changed
+eventOut SFTime startTime_changed
+eventOut SFTime stopTime_changed
+url"vrmlscript:
+function set_active(v,t){ 
+  if(v){ choice_changed =  0; startTime_changed = t; } 
+  else { choice_changed = -1; stopTime_changed = t; }
+}
+function initialize(){stopTime_changed = Browser.getTime() - 1;}
+"}
+
+ROUTE beam_clock.isActive            TO beamO_script.set_active
+ROUTE beamO_clock.fraction_changed   TO beamO_interp.set_fraction
+ROUTE beamO_interp.value_changed     TO beamO_trans.set_rotation
+ROUTE beamO_script.choice_changed    TO beam_switch.set_whichChoice
+
+
+############################
+#Aapd Interps
+############################
+
+DEF aapd_trans Transform{
+children DEF aapd_switch Switch{
+whichChoice -1
+choice[
+
+Collision{
+collide FALSE
+children DEF aapdO_trans Transform{scale .01 .01 .01
+children[
+
+Sound{
+ spatialize TRUE
+ maxBack 300
+ maxFront 300
+ minBack  30
+ minFront 30
+ intensity 4
+ source DEF aapd_sound AudioClip{
+  url "./boom.wav"
+ }
+}
+
+Shape{
+appearance Appearance{
+ material DEF aapd_mat Material{}
+ texture ImageTexture{url"./weapons/aapd.jpg"}
+ textureTransform TextureTransform{scale 3 3}
+}
+geometry Sphere{radius 10}
+}
+
+]}}
+
+]} #END Switch
+}  #END Transform
+DEF aapd_clock TimeSensor{cycleInterval 10 loop FALSE enabled TRUE}
+DEF aapdO_interp PositionInterpolator{ key[0,.01,1] keyValue[ .01 .01 .01,.8 .8 .8,1 1 1]}
+DEF aapdS_interp ScalarInterpolator{ key[0,.1,.95,1] keyValue[ .2,.35,.6,1]}
+
+DEF aapdO_script Script{
+eventIn SFBool set_active
+eventOut SFInt32 choice_changed
+eventOut SFTime startTime_changed
+eventOut SFTime stopTime_changed
+url"vrmlscript:
+function set_active(v,t){ 
+  if(v){ choice_changed =  0; startTime_changed = t;} 
+  else { choice_changed = -1; stopTime_changed = t;}
+}
+function initialize(){stopTime_changed = Browser.getTime() - 1;}
+"}
+
+ROUTE aapd_clock.isActive            TO aapdO_script.set_active
+ROUTE aapd_clock.fraction_changed    TO aapdO_interp.set_fraction
+ROUTE aapdO_interp.value_changed     TO aapdO_trans.set_scale
+ROUTE aapd_clock.fraction_changed    TO aapdS_interp.set_fraction
+ROUTE aapdS_interp.value_changed     TO aapd_mat.set_transparency
+ROUTE aapdO_script.choice_changed    TO aapd_switch.set_whichChoice
+ROUTE aapd_clock.startTime_changed TO aapd_sound.set_startTime
+
+
+DEF beamTimer TimeSensor{cycleInterval 5 loop FALSE enabled TRUE}
+DEF teamTimer TimeSensor{cycleInterval .5 loop FALSE enabled TRUE}
+
+############################
+#Main battle script
+############################
+
+DEF battle Script {
+eventIn SFNode onEvent
+eventIn SFString set_ammo
+eventIn SFBool set_team
+
+field SFNode self    USE battle
+field SFNode view    USE battle_view
+field SFNode nav     USE battle_nav
+field SFNode back    USE back
+field SFNode message USE message
+field SFNode shared  USE SharedZone
+field SFNode beamTo  USE beamTo
+
+field SFInt32 oldMask 0
+
+field MFNode    empty []
+
+field SFInt32   team -1
+field SFString  avatar ""
+
+field SFBool    fire_disable FALSE
+field SFInt32   ammo   0
+field SFInt32   b_ammo 100
+field SFInt32   r_ammo 7
+field SFInt32   a_ammo 4
+field SFString  type   "none"
+field SFTime    reload 1
+field SFFloat   mps    1000
+field SFNode    weapon USE weapon
+field SFNode    round  USE round
+eventIn SFBool  hide    
+field SFVec3f   offset    0 0 0
+field SFNode    we_interp USE we_interp
+field SFNode    we_clock  USE we_clock
+field SFNode    we_obj2   USE we_obj2
+field SFNode    we_scale  USE we_scale
+field SFNode    we_switch USE we_switch
+field SFTime    lastTime  0
+
+field SFNode rep_interp USE rep_interp
+field SFNode rep_clock  USE rep_clock
+
+eventOut SFTime beamShotTime_changed
+eventOut SFTime repShotTime_changed
+eventOut SFTime aapdShotTime_changed
+
+eventOut SFTime     teamTimer_changed
+
+eventIn SFString    receive_beamer
+eventIn SFRotation  receive_repulsor
+eventIn SFRotation  receive_aapd
+
+eventOut SFString   beamer_sent
+eventOut SFRotation repulsor_sent
+eventOut SFRotation aapd_sent
+
+eventIn  SFVec3f    receive_beamOut
+eventOut SFVec3f    beamOut_sent
+
+eventIn  SFBool     beamOut
+eventOut SFTime     beamOut_changed
+eventOut SFVec3f    beamOutPosition_changed
+eventOut SFTime     beamOutTime_changed
+eventOut SFVec3f    viewPosition_changed
+eventOut SFRotation viewOrientation_changed
+
+eventIn  SFBool     beamTimer
+field    SFBool     beamConfirmed FALSE
+field    SFInt32    beamTimerIndex 0
+field    SFTime     lastBeamTime   0
+eventOut SFTime     beamTimer_changed
+
+eventOut SFVec3f    aapdPosition_changed
+eventOut SFTime     aapdTime_changed
+
+eventIn  SFBool     set_position
+field    SFVec3f    last_position 0 0 0
+eventOut SFTime     startTime_changed
+
+eventIn SFBool      set_turret
+eventIn SFBool      exit_turret
+eventOut SFTime     release_turret
+
+field SFBool        haveSet FALSE
+field SFBool        isBeamed FALSE
+
+field SFInt32       lastZone -1
+
+#field MFString zone0 "http://www.cybertown.com/places/neogame/bxx/q0.bxx"
+#field MFString zone1 "http://www.cybertown.com/places/neogame/bxx/q1.bxx"
+#field MFString zone2 "http://www.cybertown.com/places/neogame/bxx/q2.bxx"
+#field MFString zone3 "http://www.cybertown.com/places/neogame/bxx/q3.bxx"
+#field MFString zone4 "http://www.cybertown.com/places/neogame/bxx/q4.bxx"
+
+field MFVec3f blue_view_pos   [1.99494 2.7511 372.081,-43.3561 6.08698 374.37,32.6801 2.7511 403.772,116.877 1.75036 405.714]
+field MFRotation blue_view_or [0 1 0 0.169662,0 -1 0 1.04376,0 1 0 0.598793,0 1 0 1.42757]
+field MFVec3f red_view_pos    [40.2314 6.08083 -369.455,-36.8458 2.7511 -429.445,-0.455572 2.7511 -377.801,112.526 1.7501 -328.931]
+field MFRotation red_view_or  [0 1 0 2.74937,0 -1 0 2.65935,0 -1 0 3.01984,0 1 0 1.57286]
+
+eventOut SFInt32 gesture_changed
+eventOut SFNode  beamView_changed
+
+directOutput TRUE
+url "javascript:
+
+//####################################
+// Position check and beam-to disable
+//####################################
+
+ function set_position(v,t){
+   if(v){return;}
+   
+   //check for turret running and reset position
+   if(type == 'turret'){
+    if(view.position.subtract(Browser.viewpointPosition).length() > 3){Browser.bxxMoveTo(view.position, null);}
+   }
+   
+   Browser.setCollisionDetection(true);
+   
+   //Test for avatar change and beam out if changed
+   if(Browser.myAvatarURL != avatar && avatar != ''){beamOut_changed = t; avatar = Browser.myAvatarURL;}
+
+   //Multiple chat zone handling
+   //p = Browser.viewpointPosition;
+   //if(p.subtract(last_position).length() > 150){beamOut(false);}
+   //if(p.subtract(new SFVec3f(100,0,-200)).length() > 1300){
+   //  if( p[0] < 0 && p[2] < 0 && lastZone != 1){ Browser.loadURL(zone1,''); lastZone = 1; print('enter zone 1');}
+   //  if( p[0] < 0 && p[2] > 0 && lastZone != 2){ Browser.loadURL(zone2,''); lastZone = 2; print('enter zone 2');}   
+   //  if( p[0] > 0 && p[2] < 0 && lastZone != 3){ Browser.loadURL(zone3,''); lastZone = 3; print('enter zone 3');}   
+   //  if( p[0] > 0 && p[2] > 0 && lastZone != 4){ Browser.loadURL(zone4,''); lastZone = 4; print('enter zone 4');}   
+   //}
+   //else{
+   //if(lastZone != 0){ Browser.loadURL(zone0,''); lastZone = 0; print('enter zone 0');}
+   //}
+   //last_position = p;
+   
+   startTime_changed = t;
+  
+ }
+
+//####################################
+// Set viewpoint/respawn
+//####################################
+
+function set_viewpoint(){
+
+  rand = Math.floor(4 * Math.random());
+  if(team == 2){
+   view.position = blue_view_pos[rand];
+   view.orientation = blue_view_or[rand];                       
+  }
+  if(team == 1){
+   view.position = red_view_pos[rand];
+   view.orientation = red_view_or[rand];                       
+  }
+  if(team == 3){
+   view.position = new SFVec3f(30,10,0);
+   beamView_changed = view;                    
+  }
+  view.set_bind = true;
+  Browser.bxxMoveTo(view.position, view.orientation);
+
+}
+
+//####################################
+// Turret Handling
+//####################################
+
+ function set_turret(v,t){
+ 
+  if(type == 'repulsor'){Browser.deleteRoute(we_clock,'fraction_changed',we_scale,'set_fraction');}
+    type = 'turret';     
+    weapon.url = new MFString('');     
+    reload = .1; 
+    ammo = 10000;  
+    round.whichChoice = 1;
+    mps = 700;
+  }
+ 
+ function exit_turret(v,t){
+   type = 'beamer';   
+   weapon.url = new MFString('./weapons/beamer.wrl');   
+   reload = .15; 
+   ammo = b_ammo;
+	round.whichChoice = 1;
+   mps = 1000;
+ }
+
+//####################################
+//Handle weapon changing
+//####################################
+
+ function set_weapon(v,t){
+
+   if(v == 1){type = 'beamer';   
+                       weapon.url = new MFString('./weapons/beamer.wrl');   
+                       reload = .15;  
+                       ammo = b_ammo;
+							  round.whichChoice = 1;
+                       mps = 1000;
+                       }
+   if(v == 2){type = 'repulsor'; 
+                       weapon.url = new MFString('./weapons/repulsor.wrl'); 
+                       reload = 2; 
+  							  ammo = r_ammo;
+                       round.whichChoice = 1;
+                       mps = 300;
+                       we_scale.keyValue[1] = new SFVec3f(300,100,.01);
+                       Browser.addRoute(we_clock,'fraction_changed',we_scale,'set_fraction');
+                       }
+   if(v == 3){type = 'aapd';
+                       Browser.deleteRoute(we_clock,'fraction_changed',we_scale,'set_fraction');  
+                       weapon.url = new MFString('./weapons/aapd.wrl');     
+                       reload = 3; 
+  							  ammo = a_ammo;
+                       round.whichChoice = 2;
+                       mps = 400;
+                       }
+  }
+
+ function changeWeapon(){
+  lastTime = 0;
+  if(type == 'turret'){return;}
+  if(type == 'beamer'){set_weapon(2,0); return;}
+  if(type == 'repulsor'){set_weapon(3,0); return;}
+  if(type == 'aapd'){set_weapon(1,0); return;}
+ }
+ 
+//####################################
+// Beam Out handling
+//####################################
+
+
+// Receive a beam out  position signal
+//####################################
+ function receive_beamOut(v,t){
+   if(!isBeamed){beamOutPosition_changed = v;}
+   beamOutTime_changed = t;
+ }
+
+// You have been beamed out
+//####################################
+ function beamOut(v,t){
+  if(v){
+  
+    if(team == 3){return;}
+
+  //send signal
+    beamOut_sent = Browser.viewpointPosition;
+
+  //set beam out message
+	 message.string = new MFString('BEAMED OUT');
+  //set visibility limit ultra low and gravity off
+    nav.visibilityLimit = 20;
+    Browser.setGravity(false);
+
+  //animate viewpoint using repulsor functions
+    p = Browser.viewpointPosition;
+    end = p.add(new SFVec3f(0,300,0));
+    Browser.bxxMoveTo(Browser.viewpointPosition, Browser.viewpointOrientation);
+    rep_interp.keyValue = new MFVec3f(p,end);
+    rep_clock.startTime = t;
+  
+  //start beam out wave animaton and reset skycolor 
+    beamOutPosition_changed = end;
+	 beamOutTime_changed = t + 1;
+    back.skyColor = new MFColor(new SFColor(.1,0,.05));
+    back.skyAngle = new MFFloat();
+    //back.groundColor = new MFColor();
+    //back.groundAngle = new MFFloat();
+
+  //start timer to trigger beamout confirm test, and send score to cgi
+	 beamTimer_changed = t;
+    beamConfirmed = false;    
+  
+  }
+  else{}  // do nothing 
+ }
+
+// Receive a confirmation from the cgi score keeper
+//####################################
+ function showScore(blueScore,redScore){
+   message.string = new MFString('SCORE','Blue:'+blueScore,'Red:'+redScore);
+   beamConfirmed = true;
+ }
+
+// Holds beamed player in beamout until confirmation or time out, then respawns player
+//####################################
+ function beamTimer(v,t){
+  if(v){
+    //cycle started -- ignore
+	 return;
+  }
+  else{
+    //test for confirmation, wait for confirmation if false, then reset viewpoint/sky/etc.
+
+    if(!beamConfirmed){
+        beamTimerIndex++;
+        if(beamTimerIndex < 3){
+          //reset timer and wait for confirm 3 times
+          beamTimer_changed = t;
+          return;
+        }
+        else{
+          //after 3 tries give up
+          beamConfirmed = true;
+        }
+    }
+
+  //set beam out message to empty
+	 message.string = new MFString();
+
+  //reset confirm attempt index
+    beamTimerIndex = 0;
+  // set lastBeamTime disable beam out
+    lastBeamTime = t;
+  //reset sky
+    back.skyColor = new MFColor(new SFColor(0,0,0),new SFColor(0.2,0,.6),new SFColor(.7,.5,0));
+    back.skyAngle = new MFFloat(1,1.57);
+  //reset viewpoint -- 'respawn'
+    set_viewpoint();
+
+  //reset flags, nav type, and visibility
+    b_ammo = 100;
+    r_ammo = 7;
+    a_ammo = 4;
+    set_weapon(1,0);
+	 isBeamed = false;
+    fire_disable = false;
+	 beamConfirmed = true;
+    nav.type= new MFString('WALK');
+    nav.visibilityLimit = 500;
+    Browser.setGravity(true);
+  }
+ }
+
+//####################################
+// Receive battle data  and point of effect animation
+//####################################
+
+ // BEAMER
+ //####################################
+ function receive_beamer(v,t){
+  if(isBeamed){return;}
+  if(team == 3){return;}
+  teamSent = parseInt(v.substring(0,1));
+  name = v.substring(1,v.length);
+  
+  if(name == Browser.myAvatarName && teamSent != team){
+   if(type == 'turret'){release_turret = t;}
+   beamOut_changed = t;
+   isBeamed = true;
+   fire_disable = true;
+   nav.type= new MFString('NONE'); 
+  }
+ }
+
+ 
+ // REPULSOR
+ //####################################
+ function receive_repulsor(v,t){
+  if(type == 'repulsor' && t < lastTime + reload){return;}
+  if(type == 'turret'){return;}
+  if(team == 3){return;}
+  
+  pos = new SFVec3f(v[0],v[1],v[2]);
+  vdist = pos.subtract(Browser.viewpointPosition).length();
+  
+  if(v[3] >= 0){ ori = Math.floor(v[3])/10000; dist = (v[3] - ori) * 10000;}
+  else{ ori = Math.ceil(v[3])/10000; dist = (v[3] - ori) * 10000;}
+  
+  if(vdist > 100){return;}
+ 
+  repShotTime_changed = t;
+
+  o_vec = new SFRotation(0,1,0,ori).multVec(new SFVec3f(0,0,1));
+  s_v = pos.subtract(Browser.viewpointPosition).normalize();
+  len = o_vec.subtract(s_v).length();
+
+  if(len > .3){return;}
+  
+  start = Browser.viewpointPosition;
+  stop = start.add(o_vec.multiply(-500000));
+  ray = Browser.computeRayHit(start.subtract(new SFVec3f(0,1.25,0)),stop.subtract(new SFVec3f(0,1.25,0)));
+  rayhit = ray.hitPoint.add(new SFVec3f(0,1.25,0));
+
+  if(rayhit.subtract(Browser.viewpointPosition).length() > 50){
+     end = Browser.viewpointPosition.add(s_v.multiply(-50));
+  }
+  else{end = rayhit;}
+  
+  Browser.bxxMoveTo(Browser.viewpointPosition, Browser.viewpointOrientation);
+  rep_interp.keyValue = new MFVec3f(Browser.viewpointPosition,end);
+  rep_clock.startTime = t;
+
+ }
+
+ // AAPD
+ //####################################
+ function receive_aapd(v,t){
+  teamSent = v[3];
+  v = new SFVec3f(v[0],v[1],v[2]);
+  
+  dist = v.subtract(Browser.viewpointPosition).length();
+  if(dist < 300){
+    aapdPosition_changed = v;
+    aapdShotTime_changed = t;
+    aapdTime_changed = t;
+  }
+ }
+ 
+//####################################
+// Send battle data
+//####################################
+
+ function send_beamer(v){
+  beamer_sent = v;
+ }
+
+ function send_repulsor(v){
+  p = Browser.viewpointPosition;
+  pos = new SFVec3f(Math.round(p[0]),Math.round(p[1]),Math.round(p[2]));
+  or  = Math.round((Browser.viewpointOrientation[1] * Browser.viewpointOrientation[3])* 10000);
+  dist = Math.round(v)/10000;
+  if(or >= 0){or_dist = or + dist;}
+  else{or_dist = or - dist;}
+  rep = new SFRotation(pos[0],pos[1],pos[2],or_dist);
+  repulsor_sent = rep;
+ }
+
+ function send_aapd(v){
+  aapd_sent = v;
+ }
+
+
+
+//####################################
+// Handle ammo
+//####################################
+
+ function set_ammo(v,t){
+  if(v == 'beamer')  {b_ammo = 100;}
+  if(v == 'repulsor'){r_ammo = 7; }
+  if(v == 'aapd')    {a_ammo = 4; }  
+ }
+
+//####################################
+// Main fire calculations & fire animation trigger
+//####################################
+
+ function hide(v,t){
+  if(!v){we_switch.whichChoice = -1;}
+ }
+
+ function fire(v,t){
+  if(fire_disable){return;}
+  if(type == 'none'){return;}
+  
+  if(t < lastTime + reload){return;}
+
+  if(type == 'turret')  {
+   beamShotTime_changed = t;
+  }
+  if(type == 'beamer')  {
+   if(b_ammo < 1){return;}
+   b_ammo -= 1;
+   beamShotTime_changed = t;
+   gesture_changed = 7;
+   }
+  if(type == 'repulsor'){
+   if(r_ammo < 1){return;}
+   r_ammo -= 1;
+   repShotTime_changed = t;
+   gesture_changed = 7;
+   }
+  if(type == 'aapd'){
+   if(a_ammo < 1){return;}
+   a_ammo -= 1;
+   gesture_changed = 7;
+   }  
+  lastTime = t;
+
+  start = Browser.viewpointPosition.add(offset);
+  end = (Browser.viewpointPosition.add(Browser.viewpointOrientation.multVec(new SFVec3f(0,0,-100)))).add(offset);
+  ray = Browser.computeRayHit(start,end);
+  
+  we_start = Browser.viewpointPosition.add(Browser.viewpointOrientation.multVec(new SFVec3f(0,-.2,-1)));
+  we_time = Math.max(.02, ray.hitPoint.subtract(we_start).length() / mps);
+
+  we_obj2.rotation = Browser.viewpointOrientation;
+  we_interp.keyValue = new MFVec3f (we_start,ray.hitPoint);
+  we_switch.whichChoice = 0;
+  we_clock.cycleInterval = we_time;
+  we_clock.startTime = t;
+ 
+  if(type == 'beamer' || type == 'turret'){
+   for(i = 0; i < ray.hitPath.length; i++){
+    if(ray.hitPath[i].getType() == 'Avatar'){send_beamer(team + ray.hitPath[i].nickname);}
+   }
+  }
+  if(type == 'repulsor'){send_repulsor(Browser.viewpointPosition.subtract(ray.hitPoint).length());}
+  if(type == 'aapd'){send_aapd(new SFRotation(ray.hitPoint[0],ray.hitPoint[1],ray.hitPoint[2],team));}
+ }
+
+
+//####################################
+// Keyboard event handling
+//####################################
+
+
+ function onEvent(e,t){
+  
+  //special controls
+  if(type != 'turret'){
+   if (e.type == 'keydown' && e.keyCode == 65)   {Browser.setNavigationMode('PAN');}  // a to engage pan
+   if (e.type == 'keyup'   && e.keyCode == 65)   {Browser.setNavigationMode('WALK');} // a to disengage pan
+  }
+  else{ // straighten turret
+   if (e.type == 'keydown' && e.keyCode == 65)   {vo = Browser.viewpointOrientation; view.orientation = new SFRotation(0,1,0,vo[3] * vo[1]); Browser.bxxMoveTo(view.position, view.orientation);}
+  }
+  if (e.type == 'keydown' && e.keyCode == 68)   {fire(0,t);}                         // d to fire
+  if (e.type == 'keydown' && e.keyCode == 87)   {changeWeapon();}                    // w to change weapon
+  if (e.type == 'keydown' && e.keyCode == 88)   {e.returnValue = 0;}                 // disable x for bsp
+  if (e.type == 'keydown' && e.keyCode == 90)   {e.returnValue = 0;}                 // disable z for display
+
+  // disable illegal navigation
+  //if (e.type == 'keydown' && e.keyCode == 67) {e.returnValue = 0;}   // disable collision key c
+  if (e.type == 'keydown' && e.keyCode ==   65) {e.returnValue = 0;}   // view avatar disble
+  if (e.type == 'keydown' && e.keyCode ==   71) {e.returnValue = 0;}   // stay on ground disable
+  if (e.type == 'keydown' && e.keyCode ==   32) {e.returnValue = 0;}   // disable space bar for follow
+  if (e.type == 'keyup' && e.keyCode ==   32)   {e.returnValue = 0;}   // disable space bar for follow
+
+  if (e.type == 'keydown' && e.keyCode == 70 && e.shiftKey == 1 && e.ctrlKey == 1) {e.returnValue = 0;} // disable fly cntrl-shift-f
+  if (e.type == 'keydown' && e.keyCode == 69 && e.shiftKey == 1 && e.ctrlKey == 1) {e.returnValue = 0;} // examine disable
+  if (e.type == 'keydown' && e.keyCode == 87 && e.shiftKey == 1 && e.ctrlKey == 1) {e.returnValue = 0;} // walk disable
+  if (e.type == 'keydown' && e.keyCode == 83 && e.shiftKey == 1 && e.ctrlKey == 1) {e.returnValue = 0;} // slide disable
+
+  // disable right-click menu ?
+  if(team != 3){
+    if (e.type == 'mouseup' && e.button == 2){e.returnValue = 0;} 
+    if (e.type == 'mouseup' && e.button == 3){e.returnValue = 0;} 
+  }
+  //print(e.type+'     '+e.button) ;
+
+ }
+
+
+//####################################
+// Check avatar and set team
+//####################################
+
+function set_team(v,t){
+
+  if(v){return;}
+  if(haveSet){return;}
+
+  //set viewpoint position based on team,team based on avatar
+  avatar = Browser.myAvatarURL;
+  team = Browser.bxxGame.team;
+  set_viewpoint();
+  haveSet=true;
+}
+
+//####################################
+// Initialize and Shutdown
+//####################################
+
+ function initialize(){
+ 
+  //keyboard and score come from the page
+  Browser.bxxGame.onKey = function(e,t){onEvent(e,t);};
+  Browser.bxxGame.showScore = function(blueScore,redScore){showScore(blueScore,redScore);};
+
+  //bind viewpoint and nav
+  nav.set_bind = true;
+  
+  //start position check clock
+  startTime_changed = Browser.getCurrentTime();
+  lastBeamTime = Browser.getCurrentTime();
+ 
+  set_weapon(1,0);
+  
+  teamTimer_changed = Browser.getCurrentTime();                   
+ }
+
+ function shutdown(){
+ }
+
+"}
+ROUTE battle.teamTimer_changed        TO teamTimer.set_startTime
+ROUTE teamTimer.isActive              TO battle.set_team
+
+ROUTE we_clock.fraction_changed       TO we_scale.set_fraction
+
+ROUTE we_clock.fraction_changed       TO we_interp.set_fraction
+ROUTE we_interp.value_changed         TO we_obj.set_translation
+ROUTE we_clock.isActive               TO battle.hide
+
+ROUTE battle.beamer_sent              TO beamer_event.set_string
+ROUTE battle.repulsor_sent            TO repulsor_event.set_rotation
+ROUTE battle.aapd_sent                TO aapd_event.set_rotation
+
+ROUTE beamer_event.string_changed     TO battle.receive_beamer
+ROUTE repulsor_event.rotation_changed TO battle.receive_repulsor
+ROUTE aapd_event.rotation_changed     TO battle.receive_aapd
+
+ROUTE battle.viewPosition_changed     TO battle_view.set_position
+ROUTE battle.viewOrientation_changed  TO battle_view.set_orientation
+ROUTE battle.beamOut_changed          TO beam_delay.set_startTime
+ROUTE beam_delay.isActive             TO battle.beamOut
+ROUTE battle.beamOut_sent             TO beamOut_event.set_vec3f
+ROUTE beamOut_event.vec3f_changed     TO battle.receive_beamOut
+ROUTE battle.beamOutPosition_changed  TO beam_trans.set_translation
+ROUTE battle.beamOutTime_changed      TO beam_clock.set_startTime
+ROUTE battle.beamOutTime_changed      TO beamout_sound.set_startTime
+
+ROUTE battle.beamTimer_changed        TO beamTimer.set_startTime
+ROUTE beamTimer.isActive              TO battle.beamTimer
+
+ROUTE battle.beamShotTime_changed     TO beam_sound.set_startTime
+#ROUTE battle.aapdShotTime_changed    TO aapd_sound.set_startTime
+ROUTE battle.repShotTime_changed      TO rep_sound.set_startTime
+
+ROUTE battle.aapdPosition_changed     TO aapd_trans.set_translation
+ROUTE battle.aapdTime_changed         TO aapd_clock.set_startTime
+
+ROUTE battle_position.isActive        TO battle.set_position
+ROUTE battle.startTime_changed        TO battle_position.set_startTime
+
+ROUTE battle.gesture_changed          TO SharedZone.set_myAvatarGesture
+####################################
+# Ammo reloader PROTO
+####################################
+
+PROTO Ammo[
+field SFString type ""
+field MFString model []
+eventOut SFString ammo_type
+field SFNode battleScript Group{}
+field SFBool autoRef TRUE 
+]{
+
+Group{ children[
+  DEF ammo_prox ProximitySensor{size 2 2 2 enabled TRUE}
+  Collision{ collide FALSE children Inline{url IS model}}
+  Sound{
+     spatialize FALSE
+          source DEF ammo_sound AudioClip{url"custo.wav"}
+  }
+]}
+
+  DEF ammo_script Script{
+   eventIn SFTime set_enter
+   field SFTime lastTime 0
+   field SFString type IS type 
+   field SFNode self USE ammo_script
+   field SFNode battle IS battleScript
+   field SFBool autoRef IS autoRef
+   eventOut SFString type_changed IS ammo_type
+   eventOut SFTime time_changed
+   url"vrmlscript:
+   
+    function set_enter(v,t){
+     if(t < lastTime + 20){return;}
+     else{type_changed = type; time_changed = t; lastTime = t; }
+    }
+
+    function initialize(){
+     if(autoRef){
+       start = new SFVec3f(0,1000,0); end = new SFVec3f(0,-1000,0); ray = Browser.computeRayHit(start,end).hitPath[0].children;
+       for(i = 0; i < ray.length; i++){if(ray[i].getName() == 'battle' && ray[i].getType() == 'Script'){battle = ray[i];}}
+     }
+     Browser.addRoute(self,'type_changed',battle,'set_ammo');
+    }
+
+  "}
+
+ROUTE ammo_prox.enterTime TO ammo_script.set_enter
+ROUTE ammo_script.time_changed TO ammo_sound.set_startTime
+}#END Ammo PROTO
+
+
+PROTO Turret[
+field SFVec3f position 0 0 0
+field SFVec3f inlinePosition 0 0 0
+field SFRotation inlineOrientation 0 1 0 0
+field SFInt32 id 0
+field SFBool autoRef TRUE
+field SFNode battleScript Group{}
+field SFNode sharedZone Group{}
+eventIn SFTime release_turret
+]{
+
+Transform{
+translation IS position
+children[
+DEF turretProx ProximitySensor{size 600 600 600}
+
+Group{
+children[
+DEF turret_trans Transform{
+children[
+
+# Turret Geometry here
+Collision{ collide FALSE
+children Transform{ rotation 0 1 0 3.142 children Inline{url"cannon.wrl"}}}
+DEF turret_button TouchSensor{}
+
+]}
+]}#END Group1
+
+DEF turret_switch Switch{
+whichChoice -1
+choice[
+
+HUD{ children[
+Transform{ scale 4 4 4 children[
+
+Transform{ translation -.12 .05 -.2  scale .06 .06 .06 children[
+Transform {children Shape {
+appearance Appearance {material Material {emissiveColor 1 .73358 .066419 diffuseColor 0 0 0}}
+geometry IndexedFaceSet {coord Coordinate {point [.65 .1 0, .65 -.1 0, .3 .1 0, .3 -.1 0, .25 .1 0, .25 -.1 0,]}coordIndex [2 0 1 3 -1, 4 2 3 5 -1,] ccw FALSE}
+}}
+Transform {children Shape {
+appearance Appearance {material Material {emissiveColor 1 .03849 0 diffuseColor 0 0 0}}
+geometry IndexedFaceSet {coord Coordinate {point [-.1 -.1 0, -.1 .1 0, -.075 .1 0, -.075 -.1 0,]}coordIndex [0 1 2 3 -1,] ccw FALSE}
+}}
+Transform {children Shape {
+appearance Appearance {material Material {emissiveColor 1 .265071 0 diffuseColor 0 0 0}}
+geometry IndexedFaceSet {coord Coordinate {point [-.05 .1 0, -.025 .1 0, -.025 -.1 0, -.05 -.1 0,]}coordIndex [0 1 2 3 -1,] ccw FALSE}
+}}
+Transform {children Shape {
+appearance Appearance {material Material {emissiveColor 1 .36679 .033209 diffuseColor 0 0 0}}
+geometry IndexedFaceSet {coord Coordinate {point [7.45058e-009 .1 0, .025 .1 0, .025 -.1 0, 0 -.1 0,]}coordIndex [0 1 2 3 -1,] ccw FALSE}
+}}
+Transform {children Shape {
+appearance Appearance {material Material {emissiveColor 1 .478822 0 diffuseColor 0 0 0}}
+geometry IndexedFaceSet {coord Coordinate {point [.1 .1 0, .1 -.1 0, .05 -.1 0, .05 .1 0,]}coordIndex [0 1 2 3 -1,] ccw FALSE}
+}}
+Transform {children Shape {
+appearance Appearance {material Material {emissiveColor 1 .602764 .063903 diffuseColor 0 0 0}}
+geometry IndexedFaceSet {coord Coordinate {point [.15 .1 0, .219864 .1 0, .219864 -.1 0, .15 -.1 0,]}coordIndex [0 1 2 3 -1,] ccw FALSE}
+}}
+Transform {children Shape {
+appearance Appearance {material Material {emissiveColor 0 0 0 diffuseColor 0 0 0}}
+geometry Text {fontStyle FontStyle {size .2 family "SANS" style "BOLD" justify "MIDDLE"}string "EXIT"}
+}translation .445313 -.0625 .02}
+Transform {children Shape {
+appearance Appearance {material Material {emissiveColor .029474 .068948 .45 transparency .31 diffuseColor 0 0 0}}
+geometry IndexedFaceSet {coord Coordinate {point [-.1125 -.1 -.1, -.1125 .1 -.1, .65 .1 -.1, .65 -.1 -.1,]}coordIndex [0 1 2 3 -1,] ccw FALSE}
+}}DEF release_button TouchSensor{}
+]}
+]}#END Group2
+]}#END HUD
+
+]}
+]}#END Switch
+
+
+
+DEF turret_clock  TimeSensor{cycleInterval 1.9 loop FALSE enabled TRUE}
+DEF turret_interp OrientationInterpolator{key[0,1] keyValue[0 1 0 0,0 1 0 0]}
+DEF send_clock TimeSensor{cycleInterval .5 loop FALSE enabled TRUE}
+
+DEF turret_script Script{
+field SFVec3f position IS position
+field SFVec3f inlinePosition IS inlinePosition
+field SFRotation inlineOrientation IS inlineOrientation
+field SFBool autoRef IS autoRef
+field SFNode self   USE turret_script
+field SFNode battle IS battleScript
+field SFNode shared IS sharedZone
+field SFNode lock   Group{}
+field SFNode motion Group{}
+field SFNode trans USE turret_trans
+field SFInt32 id IS id
+eventIn  SFBool   set_prox
+eventIn  SFTime   get_turret
+eventOut SFString lock_turret                                                                       
+eventIn  SFString got_turret
+eventIn  SFTime   release_turret IS release_turret
+field    SFBool   have_turret FALSE
+field    SFTime   turret_time 0
+eventOut SFBool   set_turret
+eventOut SFBool   exit_turret
+eventOut SFInt32  choice_changed 
+eventIn  SFBool   set_active
+eventOut SFTime   sendTime_changed
+eventOut SFRotation rotation_changed
+eventIn  SFRotation set_motion
+field    SFRotation last_rotation 0 1 0 0
+eventOut SFRotation motion_changed
+eventOut MFRotation keyValue_changed
+eventOut SFTime     startTime_changed 
+eventOut SFTime     stopTime_changed
+directOutput TRUE
+url"vrmlscript:
+ function set_active(v,t){
+   if(v){return;}
+
+   if(inlinePosition.add(position).subtract(Browser.viewpointPosition).length() > 10){
+      Browser.deleteRoute(self,'rotation_changed',motion,'set_rotation');
+      Browser.bxxGame.onLook = null;
+      //lock_turret = '';
+      have_turret = false;
+      return;
+   }
+
+   if(!have_turret){return;}
+
+   rotation_changed = Browser.viewpointOrientation;
+   sendTime_changed = t;
+ }
+
+
+ function set_motion(v,t){
+  if(have_turret){return;}
+  else{
+   if(Browser.myAvatarName == 'Clean'){print(id+' received motion @: '+((turret_time + 10) - t));}
+   motion_changed = v;
+   turret_time = t;
+  }
+ }
+
+
+ function get_turret(v,t){
+  
+  if(Browser.myAvatarName == 'Clean'){print(id + ' : '+((turret_time + 10) - t));}
+
+  if(turret_time + 10 > t){
+       if(Browser.myAvatarName == 'Clean'){print(id + ' to recent');}
+       return;
+  }
+  if(inlinePosition.add(position).subtract(Browser.viewpointPosition).length() > 50){
+       if(Browser.myAvatarName == 'Clean'){print(id + ' to distant');}
+       return;
+  }
+  lock_turret = Browser.myAvatarName;
+ }
+
+
+ function got_turret(v,t){
+  if(v != Browser.myAvatarName || v == ''){
+    if(Browser.myAvatarName == 'Clean'){print('received '+ id + '  ' + v);}
+    turret_time = t;
+    return;
+  }
+  
+  if(have_turret){return;}
+
+  Browser.addRoute(self,'rotation_changed',motion,'set_rotation');
+  Browser.bxxGame.onLook = function(o){trans.rotation = o;};
+  set_turret = true;
+  have_turret = true;
+  choice_changed = 0;
+  Browser.setGravity(false);
+  Browser.bxxMoveTo(position.add(inlinePosition), null);
+  Browser.setNavigationMode('PAN');
+  sendTime_changed = t;
+ }
+
+ function release_turret(v,t){
+  if(Browser.myAvatarName == 'Clean'){print('release '+have_turret);}
+  if(!have_turret){return;}
+  turret_time = t + 10;
+  Browser.deleteRoute(self,'rotation_changed',motion,'set_rotation');
+  Browser.bxxGame.onLook = null;
+  Browser.setGravity(true);
+  exit_turret = true;
+  have_turret = false;
+  choice_changed = -1;
+  //lock_turret = '';
+  Browser.setNavigationMode('WALK');
+ }
+
+ function getRefs(){
+//  print('gotrefs');
+  if(autoRef){
+   start = new SFVec3f(0,1000,0); 
+   end = new SFVec3f(0,-1000,0); 
+   ray = Browser.computeRayHit(start,end).hitPath[0].children;
+   for(i = 0; i < ray.length; i++){
+     if(ray[i].getName() == 'battle' && ray[i].getType() == 'Script'){battle = ray[i];}
+     if(ray[i].getName() == 'SharedZone' && ray[i].getType() == 'BlaxxunZone'){shared = ray[i]; }    
+   }
+  }
+  lockName = 'turretlock_'+id;
+  motionName = 'turretMotion'+id;
+  for(i = 0; i < shared.events.length; i++){
+    if(shared.events[i].name == lockName)  { lock =   shared.events[i]; }
+    if(shared.events[i].name == motionName){ motion = shared.events[i]; }    
+  }
+ }
+
+
+
+ function set_prox(v,t){
+    if(v){
+      getRefs();
+      Browser.addRoute(self,'lock_turret',lock,'set_string');
+      Browser.addRoute(lock,'string_changed',self,'got_turret');
+      Browser.addRoute(self,'rotation_changed',motion,'set_rotation');
+      Browser.addRoute(motion,'rotation_changed',self,'set_motion');
+      Browser.addRoute(self,'set_turret',battle,'set_turret');
+      Browser.addRoute(self,'exit_turret',battle,'exit_turret');
+      Browser.addRoute(battle,'release_turret',self,'release_turret');
+   }
+   else{
+
+      Browser.deleteRoute(self,'lock_turret',lock,'set_string');
+      Browser.deleteRoute(lock,'string_changed',self,'got_turret');
+      Browser.deleteRoute(self,'rotation_changed',motion,'set_rotation');
+      Browser.deleteRoute(motion,'rotation_changed',self,'set_motion');
+      Browser.deleteRoute(self,'set_turret',battle,'set_turret');
+      Browser.deleteRoute(self,'exit_turret',battle,'exit_turret');
+   }
+ }
+
+ function initialize(){
+  position = inlineOrientation.multVec(position);
+  
+ }
+
+"}
+ROUTE turretProx.isActive              TO turret_script.set_prox
+ROUTE turret_script.choice_changed     TO turret_switch.set_whichChoice
+ROUTE send_clock.isActive              TO turret_script.set_active
+ROUTE turret_script.sendTime_changed   TO send_clock.set_startTime
+ROUTE turret_script.startTime_changed  TO turret_clock.set_startTime
+ROUTE turret_script.keyValue_changed   TO turret_interp.set_keyValue
+ROUTE turret_script.motion_changed     TO turret_trans.set_rotation
+ROUTE turret_button.touchTime          TO turret_script.get_turret
+ROUTE release_button.touchTime         TO turret_script.release_turret
+}
+
+#############################################################
+#Bases and Turrets
+#############################################################
+
+ Transform {translation	0 0 -407
+     children[
+     Transform {translation -4.364 2 -29.66 children [Ammo {type "aapd"     model "./weapons/aapd_a.wrl"     battleScript USE battle autoRef FALSE}]}
+     Transform {translation 5.952 2 -30.2   children [Ammo {type "repulsor" model "./weapons/repulsor_a.wrl" battleScript USE battle autoRef FALSE}]}
+     Transform {translation -11.32 2 -26.29 children [Ammo {type "beamer"   model "./weapons/beamer_a.wrl"   battleScript USE battle autoRef FALSE}]}
+    
+     Inline{url "b3.wrl"}
+       Turret{ position 19.94 9.5 54.15  inlinePosition 0 0 -407 id 2 autoRef FALSE battleScript USE battle sharedZone USE SharedZone}
+       Turret{ position -20.17 9.5 54.15 inlinePosition 0 0 -407 id 3 autoRef FALSE battleScript USE battle sharedZone USE SharedZone}
+       Turret{ position -54.47 9.5 22.18 inlinePosition 0 0 -407 id 4 autoRef FALSE battleScript USE battle sharedZone USE SharedZone}
+       Turret{ position 54.19 9.5 22.32  inlinePosition 0 0 -407 id 5 autoRef FALSE battleScript USE battle sharedZone USE SharedZone}
+       #USE m
+       Sound{
+        spatialize TRUE
+        maxBack 100
+        maxFront 100
+        minBack  20
+        minFront 20
+        intensity 2
+        source AudioClip{
+         url "./amb1.wav"
+         loop TRUE
+        }
+       }
+     ]}  #Loyalist
+    
+    Transform {translation       0 0 407   rotation	0 1 0  3.1416
+     children[
+     Transform {translation -4.364 2 -29.66 children [Ammo {type "aapd"     model "./weapons/aapd_a.wrl"     battleScript USE battle autoRef FALSE}]}
+     Transform {translation 5.952 2 -30.2   children [Ammo {type "repulsor" model "./weapons/repulsor_a.wrl" battleScript USE battle autoRef FALSE}]}
+     Transform {translation -11.32 2 -26.29 children [Ammo {type "beamer"   model "./weapons/beamer_a.wrl"   battleScript USE battle autoRef FALSE}]}
+    
+     Inline{url "b3.wrl"}
+      #USE m
+       Sound{
+        spatialize TRUE
+        maxBack 100
+        maxFront 100
+        minBack  20
+        minFront 20
+        intensity 2
+        source AudioClip{
+         url "./amb1.wav"
+         loop TRUE
+        }
+       }
+     ]}   #Morph
+
+    Transform {translation       0 0 407
+     children[
+
+       Turret{ position 19.94 9.5 -54.15  inlinePosition 0 0 407 id 6 autoRef FALSE battleScript USE battle sharedZone USE SharedZone}
+       Turret{ position -20.17 9.5 -54.15 inlinePosition 0 0 407 id 7 autoRef FALSE battleScript USE battle sharedZone USE SharedZone}
+       Turret{ position -54.47 9.5 -22.18 inlinePosition 0 0 407 id 8 autoRef FALSE battleScript USE battle sharedZone USE SharedZone}
+       Turret{ position 54.19 9.5 -22.32  inlinePosition 0 0 407 id 9 autoRef FALSE battleScript USE battle sharedZone USE SharedZone}
+    ]}       
+
+#############################################################
+#World Geometry
+#############################################################
+
+# Same lights as the bank (bank.wrl Global_1 to Global_4), 4 times further out
+PointLight
+{
+location 500 -400 500
+ambientIntensity .255
+color .1 .1 .2
+intensity .6
+radius 2400
+attenuation 1 0 0
+}
+PointLight
+{
+location 500 400 -500
+ambientIntensity .9
+intensity .6
+radius 2400
+attenuation 1 0 0
+}
+PointLight
+{
+location -500 400 500
+ambientIntensity .9
+intensity .6
+radius 2400
+attenuation 1 0 0
+}
+PointLight
+{
+location -500 -400 -500
+ambientIntensity .255
+color .1 .1 .2
+intensity .6
+radius 2400
+attenuation 1 0 0
+}
+Transform
+{
+children DEF _0 PointLight {
+intensity .68
+color .481 .411 1,
+location -.388 21.4 -331,
+radius 10
+}
+}
+Transform
+{
+children USE _0
+translation 0 0 733
+}
+Transform
+{
+children
+Shape
+{
+appearance
+Appearance
+{
+material
+DEF chsl_1 Material
+{
+ambientIntensity .242
+diffuseColor .33 .26 .21
+specularColor .18 .17 .16
+emissiveColor .12 .12 .12
+shininess .03
+}
+texture
+ImageTexture
+{
+url "dark_grass.jpg"
+}
+textureTransform
+TextureTransform
+{
+scale 20 20
+}
+}
+geometry
+IndexedFaceSet
+{
+coord
+Coordinate
+{ point [ -290 -.001 -560 -290 .001 560 290 .001 560 290 -.001
+-560 0 .001 560 0 -.001 -560 0 0 0 290 0 0 -290 0 0 290 0 280 0 0 280 145 0 280
+145 0 0 145 .001 560 145 -.001 -560 145 0 -280 0 0 -280 290 0 -280 -145 0 0 -145
+-.001 -560 -145 0 -280 -290 0 -280 -145 .001 560 -145 0 280 -290 0 280 218 0 140
+72.5 0 140 72.5 0 420 218 0 420 72.5 0 -420 72.5 0 -140 218 0 -140 218 0 -420 -72.5
+0 -140 -72.5 0 -420 -218 0 -420 -218 0 -140 -72.5 0 420 -72.5 0 140 -218 0 140 -218
+0 420 ] }
+coordIndex [ 7 12 25 -1 12 11 25 -1 9 25 11 -1 9 7 25 -1 6 10 26 -1 10 11 26
+-1 12 26 11 -1 12 6 26 -1 13 11 27 -1 11 10 27 -1 4 27 10 -1 4 13 27 -1 2 9
+28 -1 9 11 28 -1 13 28 11 -1 13 2 28 -1 5 16 29 -1 16 15 29 -1 14 29 15 -1 14
+5 29 -1 6 12 30 -1 12 15 30 -1 16 30 15 -1 16 6 30 -1 17 15 31 -1 15 12 31
+-1 7 31 12 -1 7 17 31 -1 3 14 32 -1 14 15 32 -1 17 32 15 -1 17 3 32 -1 6 16
+33 -1 16 20 33 -1 18 33 20 -1 18 6 33 -1 5 19 34 -1 19 20 34 -1 16 34 20 -1
+16 5 34 -1 21 20 35 -1 20 19 35 -1 0 35 19 -1 0 21 35 -1 8 18 36 -1 18 20 36
+-1 21 36 20 -1 21 8 36 -1 4 10 37 -1 10 23 37 -1 22 37 23 -1 22 4 37 -1 6 18
+38 -1 18 23 38 -1 10 38 23 -1 10 6 38 -1 24 23 39 -1 23 18 39 -1 8 39 18 -1
+8 24 39 -1 1 22 40 -1 22 23 40 -1 24 40 23 -1 24 1 40 -1 ]
+solid FALSE
+creaseAngle 3.14
+}
+}
+}
+Transform
+{
+children
+Shape
+{
+appearance
+Appearance
+{
+material
+USE chsl_1 texture
+ImageTexture
+{
+url "grass_d.jpg"
+}
+textureTransform
+TextureTransform
+{
+scale 5 5
+}
+}
+geometry
+IndexedFaceSet
+{
+coord
+Coordinate
+{ point [ -349 -.003 0 -305 -.006 -625 285 -.004 -236 307 0 625
+-305 -.001 625 1.19 -.005 -417 1.19 9.37 -236 1.19 18 236 1.19 -.001 417 -152 -.006
+-625 -82.1 -.005 -417 -124 8.66 -521 1.19 -.005 -521 -249 -.005 -521 84.5 11.8 -417
+-140 9.37 -236 1.19 -.004 -313 201 -.004 -313 101 16.5 -313 143 11.8 -236 -174 -.003
+0 -168 26.4 -133 1.19 -.003 -133 -338 -.003 -133 171 -.003 -133 -140 10.1 236 -168
+10.1 133 1.19 10.1 133 -338 -.002 133 171 -.002 133 143 10.1 236 1.19 -.001 313
+84.5 7.37 417 -148 -.001 638 -124 11.1 521 12.3 -.002 522 251 0 521 126 14.2 521
+154 0 625 -228 2.55 -625 -233 -.006 -677 1.19 8.41 -469 -98.8 2.55 -469 -48.8 -.005
+-469 -61.3 -.005 -521 -69.1 -.006 -573 -139 2.55 -573 -186 2.55 -521 -210 2.55 -573
+-280 -.006 -573 -124 -.005 -417 -149 2.55 -469 -199 -.005 -469 63.7 -.005 -521 101
+-.005 -469 51.2 14.4 -469 42.9 11.8 -417 126 -.005 -417 1.19 -.004 -278 -123 -.004
+-278 -60.7 -.004 -278 -66.9 13.8 -231 1.19 -.005 -365 -211 -.004 -236 151 11.8 -313
+126 -.005 -365 84.5 11.8 -365 42.9 11.8 -365 51.2 11.8 -313 125 11.8 -278 63 -.004
+-278 72 -.004 -236 249 -.004 -278 187 11.8 -278 214 11.8 -236 -170 9.37 -69.4 -78.7
+-.003 -62.4 -83.5 7.86 -133 -78.2 9.37 -188 -158 22.5 -188 1.19 -.004 -188 -274
+18.4 -132 -237 9.37 -188 -316 -.004 -188 -261 -.003 0 -269 6.74 -62.6 -342 -.003
+-69.4 255 -.003 -133 239 11.8 -188 160 11.8 -188 319 -.004 -188 80.6 -.004 -188
+1.19 18.4 188 -158 16.4 188 -78.2 19.4 188 -83.5 10.1 133 -69.6 16.9 236 -84.5 -.003
+69.4 -170 -.003 69.4 1.19 -.003 69.4 -253 10.1 133 -256 10.1 69.4 -342 -.003 69.4
+-211 -.002 236 -237 10.1 188 -316 -.002 188 85.9 -.002 133 160 10.1 188 80.6 10.1
+188 72 10.1 236 239 -.002 188 214 -.002 236 1.19 -.001 365 -48.8 -.001 313 -60.7
+10.1 278 -123 -.002 278 1.19 10.1 278 125 -.002 278 63 -.002 278 84.5 -.001 365
+42.9 -.001 365 42.9 7.37 417 126 -.001 417 -139 11.1 573 -69.1 -.001 573 -61.3 11.1
+521 -48.8 -.003 469 -98.8 -.003 469 1.19 -.001 469 -186 -.002 521 -228 11.1 625
+-210 11.1 573 -280 -.001 573 189 7.37 521 151 7.37 469 101 14.2 469 201 -.001 469
+51.2 7.37 469 63.7 7.37 521 142 7.37 573 71.5 0 573 282 0 573 212 18.4 573 231 14.2
+625 -233 0 677 236 0 677 314 0 677 -193 -.006 -651 -269 -.006 -651 -23.8 -.005 -495
+-86.3 -.005 -495 -69.6 -.005 -443 -23.8 -.005 -443 -111 -.006 -599 -96.5 7.09 -547
+-167 10.1 -547 -177 -1.21 -605 -254 1.34 -599 -229 1.34 -547 -115 -.005 -443 -193
+1.34 -495 -157 -.005 -443 88.7 -.005 -495 26.2 7.44 -495 22 11.8 -443 67.9 16.5
+-443 114 -.005 -443 -96.1 7.54 -257 -29.7 9.37 -257 -162 -.004 -257 105 5.77 -391
+114 11.8 -339 160 -.004 -339 22 6.38 -391 63.7 16.5 -391 22 6.38 -339 72 16.5 -339
+82.1 11.8 -295 32.1 -.004 -295 36.6 -.004 -257 103 6.38 -257 194 7.66 -295 144 16.5
+-295 169 16.5 -257 236 7.66 -257 -41.7 -.003 -101 -126 9.37 -101 -125 -.003 -27.2
+-109 17.6 -212 -123 20.7 -160 -41.2 -.004 -160 -38.5 9.37 -212 -203 26.4 -160 -189
+9.37 -212 -264 -.004 -212 -287 9.37 -160 -215 12.3 -34.7 -222 20.8 -91.6 -297 9.37
+-101 -302 -.003 -34.7 191 16.5 -212 205 10.6 -160 299 -.004 -150 262 5.94 -212 40.9
+-.004 -212 116 6.38 -212 126 -.004 -160 -38.5 15.5 160 -123 19.3 159 -114 15.1 212
+-38.5 19.4 212 -126 6.52 101 -41.2 4.96 101 -212 10.1 101 -215 -.003 34.7 -302 -.003
+34.7 -297 4.18 101 -189 10.1 212 -203 17.6 160 -285 4.83 160 -260 -.002 212 44.1
+-.002 101 126 10.6 160 40.9 11.1 160 36.6 19.4 212 112 19.4 212 205 -.002 160 187
+10.1 212 -101 10.1 257 -79.7 -.001 295 -23.8 4.77 295 -29.7 14.9 257 -162 -.002
+257 165 -.002 257 32.1 10.1 257 98.5 -.002 257 32.1 -.001 295 22 3.16 391 63.7 4.79
+391 105 -.001 391 -34 -.002 547 -96.5 11.1 547 -105 -.001 602 -86.3 9.1 495 -30.1
+-.002 495 -136 -.002 495 -181 11.1 599 -167 11.1 547 -233 -.002 547 -257 9.1 599
+118 7.37 443 139 13.5 495 195 5.81 495 160 -.001 443 26.2 -.001 443 72 14.2 443
+25.1 4.85 494 88.7 16.4 495 98.8 7.37 547 36.3 0 547 106 0 606 232 5.81 547 169
+14.2 547 186 17.4 599 260 5.81 599 -193 0 660 -273 0 657 195 0 651 272 7.25 651
+-140 9.05 -497 199 19.3 586 -219 15.2 599 -195 15.2 586 -156 15.2 557 -112 15.2
+532 -236 10.6 618 -225 12.5 616 ] }
+coordIndex [ 39 147 40 -1 39 9 147 -1 1 39 148 -1 39 40 148 -1 41 149 43 -1
+41 12 149 -1 11 42 150 -1 42 43 150 -1 44 11 150 -1 43 42 151 -1 10 151 42
+-1 5 41 152 -1 41 43 152 -1 9 46 153 -1 46 45 153 -1 11 44 154 -1 44 45 154
+-1 46 154 45 -1 46 11 154 -1 11 46 155 -1 47 155 48 -1 9 39 156 -1 46 9 156
+-1 49 48 157 -1 48 39 157 -1 1 157 39 -1 13 47 158 -1 47 48 158 -1 49 158 48
+-1 10 42 159 -1 42 51 159 -1 50 159 51 -1 52 51 160 -1 51 47 160 -1 13 160 47
+-1 13 52 160 -1 50 51 161 -1 52 161 51 -1 53 55 162 -1 54 162 55 -1 12 41 163
+-1 41 55 163 -1 53 163 55 -1 53 12 163 -1 56 55 164 -1 55 41 164 -1 5 164 41
+-1 5 56 164 -1 14 54 165 -1 54 55 165 -1 56 165 55 -1 14 166 54 -1 14 57 166
+-1 60 59 167 -1 15 167 59 -1 6 58 168 -1 58 60 168 -1 61 6 168 -1 15 59 169
+-1 63 15 169 -1 14 66 170 -1 66 65 170 -1 57 170 65 -1 57 14 170 -1 64 65 171
+-1 66 171 65 -1 66 18 171 -1 65 64 172 -1 17 172 64 -1 5 62 173 -1 62 67 173
+-1 56 173 67 -1 56 5 173 -1 56 67 174 -1 14 174 66 -1 16 68 175 -1 68 67 175
+-1 62 175 67 -1 62 16 175 -1 18 66 176 -1 68 176 67 -1 68 18 176 -1 18 68 177
+-1 68 70 177 -1 69 177 70 -1 69 18 177 -1 68 178 70 -1 68 16 178 -1 6 179 58
+-1 6 71 179 -1 19 69 180 -1 69 70 180 -1 71 180 70 -1 71 19 180 -1 17 64 181
+-1 64 73 181 -1 72 181 73 -1 72 17 181 -1 18 69 182 -1 64 182 73 -1 74 73 183
+-1 19 183 69 -1 2 72 184 -1 72 73 184 -1 74 184 73 -1 74 2 184 -1 22 77 185
+-1 77 76 185 -1 21 75 186 -1 75 76 186 -1 77 186 76 -1 77 21 186 -1 76 75 187
+-1 20 187 75 -1 15 79 188 -1 21 77 189 -1 77 78 189 -1 79 21 189 -1 80 78 190
+-1 78 77 190 -1 22 190 77 -1 6 61 191 -1 80 191 78 -1 80 6 191 -1 21 79 192
+-1 79 82 192 -1 15 63 193 -1 63 82 193 -1 79 193 82 -1 79 15 193 -1 83 82 194
+-1 82 63 194 -1 23 81 195 -1 83 195 82 -1 83 23 195 -1 20 75 196 -1 84 20 196
+-1 75 21 197 -1 86 85 198 -1 23 198 81 -1 23 86 198 -1 0 84 199 -1 84 85 199
+-1 86 199 85 -1 86 0 199 -1 19 89 200 -1 74 200 88 -1 24 87 201 -1 87 88 201
+-1 89 24 201 -1 90 88 202 -1 88 87 202 -1 2 74 203 -1 74 88 203 -1 90 203 88
+-1 90 2 203 -1 6 80 204 -1 71 6 204 -1 71 91 205 -1 91 89 205 -1 19 205 89
+-1 19 71 205 -1 24 89 206 -1 89 91 206 -1 27 95 207 -1 92 207 94 -1 92 27 207
+-1 93 94 208 -1 94 93 209 -1 25 209 93 -1 25 96 209 -1 92 94 210 -1 96 7 210
+-1 95 97 211 -1 98 211 97 -1 98 26 211 -1 99 97 212 -1 97 95 212 -1 27 212 95
+-1 27 99 212 -1 26 98 213 -1 98 101 213 -1 84 101 214 -1 98 214 101 -1 102 101
+215 -1 101 84 215 -1 0 215 84 -1 0 102 215 -1 28 100 216 -1 100 101 216 -1 102
+216 101 -1 102 28 216 -1 25 93 217 -1 93 104 217 -1 103 217 104 -1 103 25 217
+-1 100 104 218 -1 93 218 104 -1 105 104 219 -1 104 100 219 -1 28 219 100 -1
+28 105 219 -1 103 104 220 -1 105 220 104 -1 27 106 221 -1 99 27 221 -1 29 106
+222 -1 106 108 222 -1 107 222 108 -1 107 29 222 -1 27 92 223 -1 92 108 223
+-1 106 223 108 -1 106 27 223 -1 108 92 224 -1 7 109 224 -1 107 108 225 -1 109
+30 225 -1 29 107 226 -1 107 110 226 -1 111 110 227 -1 110 107 227 -1 30 111
+227 -1 25 115 228 -1 115 114 228 -1 96 228 114 -1 96 25 228 -1 113 114 229
+-1 115 229 114 -1 116 114 230 -1 114 113 230 -1 31 230 113 -1 31 116 230 -1
+7 96 231 -1 96 114 231 -1 116 231 114 -1 116 7 231 -1 25 103 232 -1 115 25 232
+-1 30 117 233 -1 111 30 233 -1 7 116 234 -1 116 118 234 -1 109 234 118 -1 109
+7 234 -1 109 118 235 -1 30 235 117 -1 30 109 235 -1 116 236 118 -1 116 31 236
+-1 121 120 237 -1 120 112 237 -1 8 237 112 -1 8 121 237 -1 32 119 238 -1 119
+120 238 -1 121 238 120 -1 121 32 238 -1 32 239 119 -1 32 122 239 -1 35 125 240
+-1 125 124 240 -1 123 124 241 -1 125 241 124 -1 124 123 242 -1 33 242 123
+-1 34 125 243 -1 125 126 243 -1 127 243 126 -1 127 34 243 -1 126 125 244 -1
+35 244 125 -1 34 127 245 -1 129 34 245 -1 33 123 246 -1 130 33 246 -1 34 129
+247 -1 129 131 247 -1 132 131 248 -1 131 129 248 -1 4 130 275 249 -1 132 249
+131 -1 132 4 249 -1 32 135 250 -1 135 134 250 -1 122 250 134 -1 122 32 250
+-1 37 133 251 -1 133 134 251 -1 135 251 134 -1 135 37 251 -1 136 134 252 -1
+134 133 252 -1 36 252 133 -1 36 136 252 -1 122 134 253 -1 136 253 134 -1 128
+137 254 -1 121 254 137 -1 121 8 254 -1 121 137 255 -1 32 255 135 -1 32 121 255
+-1 35 138 256 -1 138 137 256 -1 128 256 137 -1 128 35 256 -1 37 135 257 -1 138
+257 137 -1 138 37 257 -1 37 138 258 -1 138 140 258 -1 139 258 140 -1 139 37
+258 -1 138 259 140 -1 138 35 259 -1 139 140 260 -1 36 133 261 -1 133 142 261
+-1 141 261 142 -1 141 36 261 -1 37 139 262 -1 133 262 142 -1 133 37 262 -1 38
+143 263 -1 3 141 264 -1 141 142 264 -1 143 264 142 -1 143 3 264 -1 33 130 265
+-1 130 144 265 -1 144 130 266 -1 4 266 130 -1 143 267 145 -1 143 38 267 -1 3
+143 268 -1 143 145 268 -1 146 268 145 -1 146 3 268 -1 19 200 183 -1 200 74 183
+-1 88 200 201 -1 200 89 201 -1 69 183 182 -1 183 73 182 -1 18 182 171 -1 182
+64 171 -1 67 176 174 -1 176 66 174 -1 14 165 174 -1 165 56 174 -1 85 197 198
+-1 197 81 198 -1 82 195 192 -1 195 81 192 -1 155 47 269 -1 46 156 155 -1 156
+39 155 -1 39 48 155 -1 108 224 225 -1 224 109 225 -1 7 224 210 -1 224 92 210
+-1 107 225 227 -1 225 30 227 -1 26 218 208 -1 218 93 208 -1 94 209 210 -1 209
+96 210 -1 94 207 208 -1 207 95 208 -1 26 213 218 -1 100 218 101 -1 218 213 101
+-1 95 211 208 -1 211 26 208 -1 196 75 197 -1 79 189 188 -1 189 78 188 -1 61
+188 191 -1 188 78 191 -1 15 188 167 -1 188 61 167 -1 61 168 167 -1 168 60 167
+-1 81 197 192 -1 197 21 192 -1 85 84 197 -1 84 196 197 -1 47 51 269 -1 51 42
+269 -1 42 11 269 -1 11 155 269 -1 142 262 270 -1 262 263 270 -1 262 139 263
+-1 143 270 263 -1 143 142 270 -1 137 257 255 -1 257 135 255 -1 38 139 260
+-1 38 263 139 -1 271 131 249 -1 276 130 246 272 271 -1 272 131 271 -1 123 273
+272 246 -1 273 247 131 272 -1 34 247 273 274 -1 273 123 241 274 -1 125 274 241
+-1 125 34 274 -1 130 276 275 -1 276 271 249 275 -1 ]
+texCoord
+TextureCoordinate
+{ point [ 0 1.01 .066 1.95 .949 1.37 .983 .078 .066 .078
+.524 1.64 .524 1.37 .524 .66 .524 .39 .295 1.95 .399 1.64 .337 1.79 .524 1.79 .15
+1.79 .649 1.64 .312 1.37 .524 1.48 .824 1.48 .674 1.48 .736 1.37 .262 1.01 .27 1.21
+.524 1.21 .017 1.21 .778 1.21 .312 .66 .27 .814 .524 .814 .017 .814 .778 .814 .736
+.66 .524 .546 .649 .39 .301 .059 .337 .234 .541 .233 .899 .234 .711 .234 .754 .078
+.18 1.95 .173 2.03 .524 1.72 .374 1.72 .449 1.72 .431 1.79 .419 1.87 .314 1.87 .243
+1.79 .208 1.87 .103 1.87 .337 1.64 .3 1.72 .225 1.72 .618 1.79 .674 1.72 .599 1.72
+.587 1.64 .711 1.64 .524 1.43 .339 1.43 .432 1.43 .422 1.36 .524 1.56 .206 1.37
+.749 1.48 .711 1.56 .649 1.56 .587 1.56 .599 1.48 .709 1.43 .617 1.43 .895 1.43
+.802 1.43 .843 1.37 .267 1.12 .405 1.11 .397 1.21 .405 1.29 .286 1.29 .524 1.29
+.112 1.21 .167 1.29 .049 1.29 .131 1.01 .12 1.11 .011 1.12 .905 1.21 .881 1.29 .762
+1.29 1 1.29 .643 1.29 .524 .733 .286 .733 .405 .733 .397 .814 .418 .66 .396 .91
+.267 .91 .524 .91 .144 .814 .139 .91 .011 .91 .206 .66 .167 .733 .049 .733 .651
+.814 .762 .733 .643 .733 .63 .66 .881 .733 .843 .66 .524 .468 .449 .546 .432 .598
+.339 .598 .524 .598 .709 .598 .617 .598 .649 .468 .587 .468 .587 .39 .711 .39 .314
+.156 .419 .156 .431 .234 .449 .312 .374 .312 .524 .312 .243 .234 .18 .078 .208 .156
+.103 .156 .805 .234 .749 .312 .674 .312 .824 .312 .599 .312 .618 .234 .735 .156
+.63 .156 .945 .156 .84 .156 .868 .078 .173 0 .875 0 .993 0 .234 1.99 .119 1.99 .487
+1.76 .393 1.76 .418 1.68 .487 1.68 .357 1.91 .378 1.83 .273 1.83 .258 1.92 .142
+1.91 .179 1.83 .349 1.68 .234 1.76 .287 1.68 .655 1.76 .562 1.76 .555 1.68 .624
+1.68 .693 1.68 .379 1.4 .478 1.4 .279 1.4 .68 1.6 .693 1.52 .761 1.52 .555 1.6 .618
+1.6 .555 1.52 .63 1.52 .645 1.46 .571 1.46 .577 1.4 .677 1.4 .813 1.46 .738 1.46
+.776 1.4 .875 1.4 .46 1.17 .333 1.17 .336 1.05 .359 1.33 .338 1.25 .461 1.25 .465
+1.33 .219 1.25 .24 1.33 .127 1.33 .092 1.25 .201 1.07 .189 1.15 .077 1.17 .07 1.07
+.809 1.33 .83 1.25 .97 1.24 .915 1.33 .584 1.33 .696 1.33 .711 1.25 .465 .774 .338
+.775 .352 .697 .465 .697 .333 .862 .461 .862 .205 .862 .201 .962 .071 .962 .078
+.862 .24 .697 .219 .774 .096 .774 .134 .697 .588 .862 .711 .774 .584 .774 .577 .697
+.69 .697 .83 .774 .802 .697 .372 .629 .403 .572 .487 .572 .478 .629 .279 .629 .769
+.629 .571 .629 .67 .629 .571 .572 .555 .429 .618 .429 .68 .429 .472 .195 .378 .195
+.365 .112 .393 .273 .477 .273 .318 .273 .252 .117 .273 .195 .173 .195 .137 .117
+.699 .351 .73 .273 .814 .273 .761 .351 .562 .351 .63 .351 .56 .274 .655 .273 .67
+.195 .577 .195 .682 .107 .869 .195 .776 .195 .802 .117 .912 .117 .234 .026 .114
+.031 .815 .039 .929 .039 .313 1.76 .821 .137 .194 .117 .23 .137 .289 .179 .354 .218
+.169 .088 .185 .092 .63 1.37 ] }
+creaseAngle 3.14
+texCoordIndex
+[ 39 146 40 -1 39 9 146 -1 1 39 147 -1 39 40 147 -1 41 148 43 -1 41 12 148
+-1 11 42 149 -1 42 43 149 -1 44 11 149 -1 43 42 150 -1 10 150 42 -1 5 41 151
+-1 41 43 151 -1 9 46 152 -1 46 45 152 -1 11 44 153 -1 44 45 153 -1 46 153 45
+-1 46 11 153 -1 11 46 154 -1 47 154 48 -1 9 39 155 -1 46 9 155 -1 49 48 156
+-1 48 39 156 -1 1 156 39 -1 13 47 157 -1 47 48 157 -1 49 157 48 -1 10 42 158
+-1 42 51 158 -1 50 158 51 -1 52 51 159 -1 51 47 159 -1 13 159 47 -1 13 52 159
+-1 50 51 160 -1 52 160 51 -1 53 55 161 -1 54 161 55 -1 12 41 162 -1 41 55 162
+-1 53 162 55 -1 53 12 162 -1 56 55 163 -1 55 41 163 -1 5 163 41 -1 5 56 163
+-1 14 54 164 -1 54 55 164 -1 56 164 55 -1 14 165 54 -1 14 57 165 -1 60 59 166
+-1 15 166 59 -1 6 58 167 -1 58 60 167 -1 61 6 167 -1 15 59 168 -1 63 15 168
+-1 14 66 169 -1 66 65 169 -1 57 169 65 -1 57 14 169 -1 64 65 170 -1 66 170 65
+-1 66 18 170 -1 65 64 171 -1 17 171 64 -1 5 62 172 -1 62 67 172 -1 56 172 67
+-1 56 5 172 -1 56 67 173 -1 14 173 66 -1 16 68 174 -1 68 67 174 -1 62 174 67
+-1 62 16 174 -1 18 66 175 -1 68 175 67 -1 68 18 175 -1 18 68 176 -1 68 70 176
+-1 69 176 70 -1 69 18 176 -1 68 177 70 -1 68 16 177 -1 6 178 58 -1 6 276 178
+-1 19 69 179 -1 69 70 179 -1 276 179 70 -1 276 19 179 -1 17 64 180 -1 64 72
+180 -1 71 180 72 -1 71 17 180 -1 18 69 181 -1 64 181 72 -1 73 72 182 -1 19 182
+69 -1 2 71 183 -1 71 72 183 -1 73 183 72 -1 73 2 183 -1 22 76 184 -1 76 75 184
+-1 21 74 185 -1 74 75 185 -1 76 185 75 -1 76 21 185 -1 75 74 186 -1 20 186 74
+-1 15 78 187 -1 21 76 188 -1 76 77 188 -1 78 21 188 -1 79 77 189 -1 77 76 189
+-1 22 189 76 -1 6 61 190 -1 79 190 77 -1 79 6 190 -1 21 78 191 -1 78 81 191
+-1 15 63 192 -1 63 81 192 -1 78 192 81 -1 78 15 192 -1 82 81 193 -1 81 63 193
+-1 23 80 194 -1 82 194 81 -1 82 23 194 -1 20 74 195 -1 83 20 195 -1 74 21 196
+-1 85 84 197 -1 23 197 80 -1 23 85 197 -1 0 83 198 -1 83 84 198 -1 85 198 84
+-1 85 0 198 -1 19 88 199 -1 73 199 87 -1 24 86 200 -1 86 87 200 -1 88 24 200
+-1 89 87 201 -1 87 86 201 -1 2 73 202 -1 73 87 202 -1 89 202 87 -1 89 2 202
+-1 6 79 203 -1 276 6 203 -1 276 90 204 -1 90 88 204 -1 19 204 88 -1 19 276 204
+-1 24 88 205 -1 88 90 205 -1 27 94 206 -1 91 206 93 -1 91 27 206 -1 92 93 207
+-1 93 92 208 -1 25 208 92 -1 25 95 208 -1 91 93 209 -1 95 7 209 -1 94 96 210
+-1 97 210 96 -1 97 26 210 -1 98 96 211 -1 96 94 211 -1 27 211 94 -1 27 98 211
+-1 26 97 212 -1 97 100 212 -1 83 100 213 -1 97 213 100 -1 101 100 214 -1 100
+83 214 -1 0 214 83 -1 0 101 214 -1 28 99 215 -1 99 100 215 -1 101 215 100
+-1 101 28 215 -1 25 92 216 -1 92 103 216 -1 102 216 103 -1 102 25 216 -1 99
+103 217 -1 92 217 103 -1 104 103 218 -1 103 99 218 -1 28 218 99 -1 28 104 218
+-1 102 103 219 -1 104 219 103 -1 27 105 220 -1 98 27 220 -1 29 105 221 -1 105
+107 221 -1 106 221 107 -1 106 29 221 -1 27 91 222 -1 91 107 222 -1 105 222 107
+-1 105 27 222 -1 107 91 223 -1 7 108 223 -1 106 107 224 -1 108 30 224 -1 29
+106 225 -1 106 109 225 -1 110 109 226 -1 109 106 226 -1 30 110 226 -1 25 114
+227 -1 114 113 227 -1 95 227 113 -1 95 25 227 -1 112 113 228 -1 114 228 113
+-1 115 113 229 -1 113 112 229 -1 31 229 112 -1 31 115 229 -1 7 95 230 -1 95
+113 230 -1 115 230 113 -1 115 7 230 -1 25 102 231 -1 114 25 231 -1 30 116 232
+-1 110 30 232 -1 7 115 233 -1 115 117 233 -1 108 233 117 -1 108 7 233 -1 108
+117 234 -1 30 234 116 -1 30 108 234 -1 115 235 117 -1 115 31 235 -1 120 119
+236 -1 119 111 236 -1 8 236 111 -1 8 120 236 -1 32 118 237 -1 118 119 237
+-1 120 237 119 -1 120 32 237 -1 32 238 118 -1 32 121 238 -1 35 124 239 -1 124
+123 239 -1 122 123 240 -1 124 240 123 -1 123 122 241 -1 33 241 122 -1 34 124
+242 -1 124 125 242 -1 126 242 125 -1 126 34 242 -1 125 124 243 -1 35 243 124
+-1 34 126 244 -1 128 34 244 -1 33 122 245 -1 129 33 245 -1 34 128 246 -1 128
+130 246 -1 131 130 247 -1 130 128 247 -1 4 129 274 248 -1 131 248 130 -1 131
+4 248 -1 32 134 249 -1 134 133 249 -1 121 249 133 -1 121 32 249 -1 37 132 250
+-1 132 133 250 -1 134 250 133 -1 134 37 250 -1 135 133 251 -1 133 132 251
+-1 36 251 132 -1 36 135 251 -1 121 133 252 -1 135 252 133 -1 127 136 253 -1
+120 253 136 -1 120 8 253 -1 120 136 254 -1 32 254 134 -1 32 120 254 -1 35 137
+255 -1 137 136 255 -1 127 255 136 -1 127 35 255 -1 37 134 256 -1 137 256 136
+-1 137 37 256 -1 37 137 257 -1 137 139 257 -1 138 257 139 -1 138 37 257 -1 137
+258 139 -1 137 35 258 -1 138 139 259 -1 36 132 260 -1 132 141 260 -1 140 260
+141 -1 140 36 260 -1 37 138 261 -1 132 261 141 -1 132 37 261 -1 38 142 262
+-1 3 140 263 -1 140 141 263 -1 142 263 141 -1 142 3 263 -1 33 129 264 -1 129
+143 264 -1 143 129 265 -1 4 265 129 -1 142 266 144 -1 142 38 266 -1 3 142 267
+-1 142 144 267 -1 145 267 144 -1 145 3 267 -1 19 199 182 -1 199 73 182 -1 87
+199 200 -1 199 88 200 -1 69 182 181 -1 182 72 181 -1 18 181 170 -1 181 64 170
+-1 67 175 173 -1 175 66 173 -1 14 164 173 -1 164 56 173 -1 84 196 197 -1 196
+80 197 -1 81 194 191 -1 194 80 191 -1 154 47 268 -1 46 155 154 -1 155 39 154
+-1 39 48 154 -1 107 223 224 -1 223 108 224 -1 7 223 209 -1 223 91 209 -1 106
+224 226 -1 224 30 226 -1 26 217 207 -1 217 92 207 -1 93 208 209 -1 208 95 209
+-1 93 206 207 -1 206 94 207 -1 26 212 217 -1 99 217 100 -1 217 212 100 -1 94
+210 207 -1 210 26 207 -1 195 74 196 -1 78 188 187 -1 188 77 187 -1 61 187 190
+-1 187 77 190 -1 15 187 166 -1 187 61 166 -1 61 167 166 -1 167 60 166 -1 80
+196 191 -1 196 21 191 -1 84 83 196 -1 83 195 196 -1 47 51 268 -1 51 42 268
+-1 42 11 268 -1 11 154 268 -1 141 261 269 -1 261 262 269 -1 261 138 262 -1 142
+269 262 -1 142 141 269 -1 136 256 254 -1 256 134 254 -1 38 138 259 -1 38 262
+138 -1 270 130 248 -1 275 129 245 271 270 -1 271 130 270 -1 122 272 271 245
+-1 272 246 130 271 -1 34 246 272 273 -1 272 122 240 273 -1 124 273 240 -1 124
+34 273 -1 129 275 274 -1 275 270 248 274 -1 ]
+}
+}
+translation .00586 0 .0242
+scale .6 .6 .6
+}
+Transform
+{
+children
+Shape
+{
+appearance
+DEF chsl_2 Appearance
+{
+material
+USE chsl_1 texture
+ImageTexture
+{
+url "mesarock.jpg"
+}
+}
+geometry
+IndexedFaceSet
+{
+coord
+Coordinate
+{ point [ -136 -.003 -863 -67.5 -.003 -875 -82.3 82.6 -914 -165
+82.6 -901 -204 -.003 -850 -247 82.6 -887 -263 -.003 -828 -321 82.6 -858 -308 -.003
+-783 -371 82.6 -810 -335 -.002 -731 -403 82.6 -756 -341 -.002 -678 -412 82.6 -702
+-332 -.002 -629 -403 82.6 -648 -303 -.002 -579 -371 82.6 -594 -268 -.002 -531 -329
+82.6 -540 -213 -.002 -478 -263 82.6 -486 -174 -.001 -424 -220 82.6 -432 -174 -.001
+-364 -220 82.6 -378 -211 -.836 -308 -263 82.6 -324 -268 -.001 -272 -326 82.6 -288
+-308 -.001 -233 -373 82.6 -245 -347 -.001 -185 -418 82.7 -194 -372 0 -133 -446 82.7
+-138 -375 0 -71.6 -452 82.7 -71.9 -386 0 .036 -461 82.7 .121 -377 0 69.4 -452 82.7
+72.2 -371 0 133 -446 82.7 138 -347 .001 183 -418 82.7 195 -310 .001 230 -373 82.7
+245 -252 .001 268 -311 82.7 286 -185 .001 300 -234 82.7 320 -119 .001 355 -167 82.7
+368 -131 .001 411 -178 82.7 426 -183 .002 474 -234 82.7 482 -256 .002 530 -315 82.7
+538 -303 .002 581 -371 82.7 594 -332 .002 632 -403 82.7 648 -342 .002 682 -412 82.7
+702 -335 .002 730 -403 82.7 757 -308 .003 781 -371 82.7 811 -273 .003 823 -329 82.7
+858 -206 .003 850 -247 82.7 888 -135 .003 861 -165 82.7 901 -67.5 .003 867 -82.3
+82.7 908 .712 .003 868 0 82.7 908 67.5 .003 868 82.3 82.7 908 138 .003 862 165 82.7
+901 204 .003 851 247 82.7 888 269 .183 825 325 82.7 858 306 .003 783 371 82.7 811
+335 .002 731 403 82.7 757 342 .002 681 412 82.7 702 332 .002 632 403 82.7 648 305
+.002 582 371 82.7 594 272 .002 532 329 82.7 540 211 .002 477 263 82.7 486 174 .001
+420 220 82.7 432 182 .001 367 228 82.7 380 245 .001 329 293 82.7 347 295 .001 286
+349 82.7 305 325 .001 241 386 82.7 256 347 .001 183 418 82.7 195 329 0 135 405 82.7
+141 302 0 67.3 377 82.7 72.2 308 0 -.711 386 82.7 .121 336 0 -69.5 410 82.7 -69.8
+371 0 -134 446 82.7 -138 358 -.001 -188 429 82.7 -199 312 -.001 -230 373 82.6 -245
+269 -.001 -272 326 82.6 -288 217 -.001 -308 263 82.6 -324 168 -.001 -372 213 82.6
+-386 158 -.001 -438 205 82.6 -449 186 -.002 -495 238 82.6 -505 238 -.002 -550 298
+82.6 -561 292 -.002 -602 356 82.6 -611 327 .335 -643 403 82.6 -648 343 -.002 -682
+412 82.6 -702 334 -.002 -730 403 82.6 -756 308 -.003 -781 371 82.6 -810 261 -.003
+-822 312 82.6 -858 205 -.003 -847 247 82.6 -887 133 -.003 -861 165 82.6 -901 62.5
+-.003 -873 82.3 82.6 -914 0 -.003 -873 0 82.6 -914 -71.8 10.4 -890 -144 10.4 -877
+-216 10.4 -864 -280 10.4 -835 -323 10.4 -789 -352 10.4 -736 -359 10.4 -683 -352
+10.4 -631 -323 10.4 -578 -287 10.4 -526 -230 10.4 -473 -192 10.4 -421 -192 10.4
+-368 -230 10.4 -315 -284 10.4 -280 -326 10.4 -238 -365 10.4 -189 -389 10.4 -135
+-394 10.4 -70.1 -402 10.4 .031 -394 10.4 70.1 -389 10.4 135 -365 10.4 189 -326 10.4
+238 -270 10.4 278 -201 10.4 311 -139 10.4 358 -150 10.4 414 -201 10.4 469 -273 10.4
+524 -323 10.4 578 -352 10.4 631 -359 10.4 683 -352 10.4 736 -323 10.4 789 -287 10.4
+835 -216 10.4 864 -144 10.4 877 -71.8 10.4 883 0 10.4 883 71.8 10.4 883 144 10.4
+877 216 10.4 864 284 10.4 835 323 10.4 789 352 10.4 736 359 10.4 683 352 10.4 631
+323 10.4 578 287 10.4 526 230 10.4 473 192 10.4 421 200 10.4 370 259 10.4 338 307
+10.4 297 338 10.4 249 365 10.4 189 348 10.4 137 319 10.4 70.1 327 10.4 .031 352
+10.4 -68 389 10.4 -135 376 10.4 -193 326 10.4 -238 284 10.4 -280 230 10.4 -315 185
+10.4 -376 177 10.4 -437 205 10.4 -492 256 10.4 -547 309 10.4 -595 346 10.4 -639
+359 10.4 -683 352 10.4 -736 323 10.4 -789 273 10.4 -835 216 10.4 -864 144 10.4 -877
+71.8 10.4 -890 0 10.4 -890 ] }
+coordIndex [ 0 1 160 161 -1 160 2 3 161 -1 4 0 161 162 -1 161 3 5 162 -1 6 4
+162 163 -1 162 5 7 163 -1 8 6 163 164 -1 163 7 9 164 -1 10 8 164 165 -1 164
+9 11 165 -1 12 10 165 166 -1 165 11 13 166 -1 14 12 166 167 -1 166 13 15 167
+-1 16 14 167 168 -1 167 15 17 168 -1 18 16 168 169 -1 168 17 19 169 -1 20 18
+169 170 -1 169 19 21 170 -1 22 20 170 171 -1 170 21 23 171 -1 24 22 171 172
+-1 171 23 25 172 -1 26 24 172 173 -1 172 25 27 173 -1 28 26 173 174 -1 173 27
+29 174 -1 30 28 174 175 -1 174 29 31 175 -1 32 30 175 176 -1 175 31 33 176
+-1 34 32 176 177 -1 176 33 35 177 -1 36 34 177 178 -1 177 35 37 178 -1 38 36
+178 179 -1 178 37 39 179 -1 40 38 179 180 -1 179 39 41 180 -1 42 40 180 181
+-1 180 41 43 181 -1 44 42 181 182 -1 181 43 45 182 -1 46 44 182 183 -1 182 45
+47 183 -1 48 46 183 184 -1 183 47 49 184 -1 50 48 184 185 -1 184 49 51 185
+-1 52 50 185 186 -1 185 51 53 186 -1 54 52 186 187 -1 186 53 55 187 -1 56 54
+187 188 -1 187 55 57 188 -1 58 56 188 189 -1 188 57 59 189 -1 60 58 189 190
+-1 189 59 61 190 -1 62 60 190 191 -1 190 61 63 191 -1 64 62 191 192 -1 191 63
+65 192 -1 66 64 192 193 -1 192 65 67 193 -1 68 66 193 194 -1 193 67 69 194
+-1 70 68 194 195 -1 194 69 71 195 -1 72 70 195 196 -1 195 71 73 196 -1 74 72
+196 197 -1 196 73 75 197 -1 76 74 197 198 -1 197 75 77 198 -1 78 76 198 199
+-1 198 77 79 199 -1 80 78 199 200 -1 199 79 81 200 -1 82 80 200 201 -1 200 81
+83 201 -1 84 82 201 202 -1 201 83 85 202 -1 86 84 202 203 -1 202 85 87 203
+-1 88 86 203 204 -1 203 87 89 204 -1 90 88 204 205 -1 204 89 91 205 -1 92 90
+205 206 -1 205 91 93 206 -1 94 92 206 207 -1 206 93 95 207 -1 96 94 207 208
+-1 207 95 97 208 -1 98 96 208 209 -1 208 97 99 209 -1 100 98 209 210 -1 209
+99 101 210 -1 102 100 210 211 -1 210 101 103 211 -1 104 102 211 212 -1 211 103
+105 212 -1 106 104 212 213 -1 212 105 107 213 -1 108 106 213 214 -1 213 107
+109 214 -1 110 108 214 215 -1 214 109 111 215 -1 112 110 215 216 -1 215 111
+113 216 -1 114 112 216 217 -1 216 113 115 217 -1 116 114 217 218 -1 217 115
+117 218 -1 118 116 218 219 -1 218 117 119 219 -1 120 118 219 220 -1 219 119
+121 220 -1 122 120 220 221 -1 220 121 123 221 -1 124 122 221 222 -1 221 123
+125 222 -1 126 124 222 223 -1 222 125 127 223 -1 128 126 223 224 -1 223 127
+129 224 -1 130 128 224 225 -1 224 129 131 225 -1 132 130 225 226 -1 225 131
+133 226 -1 134 132 226 227 -1 226 133 135 227 -1 136 134 227 228 -1 227 135
+137 228 -1 138 136 228 229 -1 228 137 139 229 -1 140 138 229 230 -1 229 139
+141 230 -1 142 140 230 231 -1 230 141 143 231 -1 144 142 231 232 -1 231 143
+145 232 -1 146 144 232 233 -1 232 145 147 233 -1 148 146 233 234 -1 233 147
+149 234 -1 150 148 234 235 -1 234 149 151 235 -1 152 150 235 236 -1 235 151
+153 236 -1 154 152 236 237 -1 236 153 155 237 -1 156 154 237 238 -1 237 155
+157 238 -1 1 158 239 160 -1 239 159 2 160 -1 158 156 238 239 -1 238 157 159
+239 -1 ]
+texCoord
+TextureCoordinate
+{ point [ 17.5 .313 18.1 .313 18.1 .992 17.5 .992 16.7
+.315 16.7 .991 16.4 .315 16.4 .991 16 .315 16 .991 15.4 .313 15.5 .991 15 .311 15
+.991 14.4 .309 14.5 .991 14 .311 13.9 .991 13.4 .311 13.4 .991 12.9 .309 12.9 .991
+12.4 .309 12.4 .991 11.9 .31 11.9 .991 11.4 .31 11.4 .991 11.1 .308 11.1 .991 10.7
+.305 10.7 .991 10.3 .306 10.2 .991 9.75 .306 9.71 .991 9.14 .32 9.13 .993 8.47 .323
+8.47 .991 7.76 .32 7.76 .991 7.14 .322 7.14 .991 6.63 .323 6.62 .991 6.15 .322 6.15
+.991 5.76 .322 5.75 .991 5.41 .322 5.42 .991 4.92 .32 4.92 .991 4.41 .322 4.41 .991
+3.93 .322 3.91 .991 3.43 .32 3.41 .991 2.92 .321 2.91 .991 2.43 .317 2.43 .993 1.87
+.321 1.86 .991 1.09 .324 1.09 .993 .361 .324 .342 .997 -.39 .319 -.403 .992 -1.13
+.324 -1.13 1 -1.71 .324 -1.72 .995 -2.42 .328 -2.42 .996 -3.21 .331 -3.22 .994 -1.13
+.997 -.386 .319 -.406 .994 .367 .324 .34 .995 1.1 .324 1.1 .991 1.87 .32 1.86 .99
+2.43 .992 2.91 .321 2.91 .992 3.42 .319 3.41 .99 3.93 .321 3.91 .99 4.41 .321 4.41
+.99 4.92 .321 5.42 .99 5.76 .321 5.75 .99 6.15 .321 6.15 .99 6.62 .322 6.62 .99
+7.14 .321 7.14 .99 7.76 .321 7.76 .99 8.47 .324 8.47 .992 9.71 .99 10.2 .99 10.7
+.99 11.1 .99 11.4 .309 11.4 .99 11.9 .99 12.4 .308 12.4 .99 12.9 .308 12.9 .99 13.4
+.31 13.4 .99 14 .31 13.9 .99 14.4 .308 14.4 .988 14.9 .313 14.9 .99 15.5 .313 15.4
+.99 16 .313 16 .99 16.4 .313 16.4 .99 16.7 .313 16.7 .99 18.8 .316 18.1 .315 18.1
+.994 18.8 .994 -3.2 .331 -3.23 .997 18.8 .315 18.1 .413 17.5 .413 16.7 .413 16.4
+.413 16 .413 15.5 .413 15 .411 14.5 .409 14 .41 13.4 .411 12.9 .413 12.4 .411 11.9
+.411 11.4 .409 11.1 .411 10.7 .411 10.3 .41 9.74 .41 9.13 .416 8.47 .417 8.47 .418
+7.76 .419 7.14 .42 6.62 .42 6.15 .422 5.76 .422 5.42 .422 4.92 .422 4.42 .424 3.93
+.422 3.42 .422 2.92 .423 2.43 .424 1.86 .425 1.1 .421 .361 .422 -.387 .419 -1.14
+.425 -1.71 .423 -2.42 .426 -3.21 .424 -3.21 .422 -1.13 .425 -.386 .418 -.389 .418
+.363 .42 1.1 .42 1.09 .42 1.86 .422 2.43 .423 2.92 .421 4.42 .422 4.42 .423 5.75
+.422 7.76 .418 8.47 .416 9.14 .416 9.74 .409 10.7 .41 11.1 .41 11.9 .41 11.9 .409
+12.4 .41 12.9 .411 13.4 .41 14 .409 14.4 .408 15 .41 15.5 .412 16 .412 16.4 .412
+16.7 .412 18.8 .419 18.8 .418 ] }
+creaseAngle 3.14
+texCoordIndex
+[ 0 1 146 147 -1 146 2 3 147 -1 4 0 147 148 -1 147 3 5 148 -1 6 4 148 149
+-1 148 5 7 149 -1 8 6 149 150 -1 149 7 9 150 -1 10 8 150 151 -1 150 9 11 151
+-1 12 10 151 152 -1 151 11 13 152 -1 14 12 152 153 -1 152 13 15 153 -1 16 14
+153 154 -1 153 15 17 154 -1 18 16 154 155 -1 154 17 19 155 -1 20 18 155 156
+-1 155 19 21 156 -1 22 20 156 157 -1 156 21 23 157 -1 24 22 157 158 -1 157 23
+25 158 -1 26 24 158 159 -1 158 25 27 159 -1 28 26 159 160 -1 159 27 29 160
+-1 30 28 160 161 -1 160 29 31 161 -1 32 30 161 162 -1 161 31 33 162 -1 34 32
+162 163 -1 162 33 35 163 -1 36 34 163 164 -1 163 35 37 164 -1 38 36 164 165
+-1 164 37 39 165 -1 40 38 166 167 -1 166 39 41 167 -1 42 40 167 168 -1 167 41
+43 168 -1 44 42 168 169 -1 168 43 45 169 -1 46 44 169 170 -1 169 45 47 170
+-1 48 46 170 171 -1 170 47 49 171 -1 50 48 171 172 -1 171 49 51 172 -1 52 50
+172 173 -1 172 51 53 173 -1 54 52 173 174 -1 173 53 55 174 -1 56 54 174 175
+-1 174 55 57 175 -1 58 56 175 176 -1 175 57 59 176 -1 60 58 176 177 -1 176 59
+61 177 -1 62 60 177 178 -1 177 61 63 178 -1 64 62 178 179 -1 178 63 65 179
+-1 66 64 179 180 -1 179 65 67 180 -1 68 66 180 181 -1 180 67 69 181 -1 70 68
+181 182 -1 181 69 71 182 -1 72 70 182 183 -1 182 71 73 183 -1 74 72 183 184
+-1 183 73 75 184 -1 76 74 184 185 -1 184 75 77 185 -1 143 76 185 186 -1 185
+77 144 186 -1 76 78 187 185 -1 187 79 77 185 -1 74 76 185 184 -1 185 77 75 184
+-1 72 74 184 183 -1 184 75 80 183 -1 81 72 188 189 -1 188 80 82 189 -1 83 81
+190 191 -1 190 82 84 191 -1 85 83 191 192 -1 191 84 86 192 -1 87 85 193 194
+-1 193 86 88 194 -1 62 87 179 195 -1 179 88 89 195 -1 90 62 195 196 -1 195 89
+91 196 -1 92 90 196 176 -1 196 91 93 176 -1 94 92 176 175 -1 176 93 95 175
+-1 96 94 175 197 -1 175 95 97 197 -1 98 96 198 173 -1 198 97 53 173 -1 50 98
+173 172 -1 173 53 99 172 -1 100 50 172 199 -1 172 99 101 199 -1 102 100 199
+170 -1 199 101 103 170 -1 104 102 170 169 -1 170 103 105 169 -1 106 104 169
+168 -1 169 105 107 168 -1 108 106 168 200 -1 168 107 109 200 -1 110 108 200
+165 -1 200 109 111 165 -1 36 110 201 202 -1 201 111 37 202 -1 34 36 164 163
+-1 164 37 112 163 -1 32 34 203 162 -1 203 112 113 162 -1 30 32 162 204 -1 162
+113 114 204 -1 28 30 204 205 -1 204 114 115 205 -1 116 28 205 159 -1 205 115
+117 159 -1 24 116 159 206 -1 159 117 118 206 -1 119 24 207 157 -1 207 118 120
+157 -1 121 119 208 209 -1 208 120 122 209 -1 123 121 209 210 -1 209 122 124
+210 -1 125 123 210 211 -1 210 124 126 211 -1 127 125 211 212 -1 211 126 128
+212 -1 129 127 212 213 -1 212 128 130 213 -1 131 129 213 214 -1 213 130 132
+214 -1 133 131 214 215 -1 214 132 134 215 -1 135 133 215 216 -1 215 134 136
+216 -1 137 135 216 217 -1 216 136 138 217 -1 0 137 217 147 -1 217 138 3 147
+-1 140 0 147 146 -1 147 3 141 146 -1 1 145 218 146 -1 218 142 2 146 -1 139 140
+146 219 -1 146 141 142 219 -1 ]
+}
+}
+scale .6 .6 .6
+}
+Transform
+{
+children [
+Transform
+{
+children
+LOD
+{
+range 1e+003
+level [
+DEF chsl_3 Group
+{
+children
+Transform
+{
+children
+DEF chsl_4 Shape
+{
+appearance
+USE chsl_2 geometry
+IndexedFaceSet
+{
+coord
+Coordinate
+{ point [ -2.31 5.32 2.9 -2.06 0 2.06 2.8 6.68 2.63 2.06 0 2.06
+2.95 6.68 -2.86 2.06 0 -2.06 -2.74 7.12 -2.64 -2.06 0 -2.06 0 3.98 2.38 3.56 2.81
+-.848 0 7.95 0 -.848 4.46 -4.09 -3.56 2.77 .536 2.11 3.75 2.28 0 6 3.13 3.61 6.68
+0 0 7.32 -3.41 -3.17 6.8 0 -2.05 2.66 1.91 ] }
+coordIndex [ 1 3 8 -1 3 5 9 -1 5 4 9 -1 5 7 11 -1 7 6 11 -1 4 5 11 -1 7 1 12
+-1 6 7 12 -1 3 13 8 -1 13 2 8 -1 2 13 9 -1 13 3 9 -1 0 14 10 -1 14 2 10 -1 0
+8 14 -1 8 2 14 -1 2 15 10 -1 15 4 10 -1 2 9 15 -1 9 4 15 -1 6 10 16 -1 10 4
+16 -1 4 11 16 -1 11 6 16 -1 6 17 10 -1 17 0 10 -1 6 12 17 -1 12 0 17 -1 0 18
+8 -1 18 1 8 -1 1 18 12 -1 18 0 12 -1 ]
+texCoord
+TextureCoordinate
+{ point [ .847 .764 .841 .414 .151 .788 .154 .414 .406
+.696 .394 .443 .61 .75 .601 .443 .498 .63 .756 .562 .498 .934 .411 .598 .312 .566
+.617 .624 .508 .723 .729 .757 .499 .776 .258 .75 .4 .57 ] }
+creaseAngle 3.14
+texCoordIndex
+[ 5 7 8 -1 7 1 9 -1 1 0 9 -1 1 3 11 -1 3 2 11 -1 0 1 11 -1 3 5 12 -1 2 3 12
+-1 7 13 8 -1 13 6 8 -1 6 13 9 -1 13 7 9 -1 4 14 10 -1 14 6 10 -1 4 8 14 -1 8
+6 14 -1 6 15 10 -1 15 0 10 -1 6 9 15 -1 9 0 15 -1 2 10 16 -1 10 0 16 -1 0 11
+16 -1 11 2 16 -1 2 17 10 -1 17 4 10 -1 2 12 17 -1 12 4 17 -1 4 18 8 -1 18 5
+8 -1 5 18 12 -1 18 4 12 -1 ]
+}
+}
+scale 3 6 3
+}
+}
+DEF chsl_5 Group
+{
+}
+]
+}
+translation -.0216 .000475 .415
+scale 1.29 1.29 1.29
+}
+Transform
+{
+children
+USE chsl_4
+translation 40.6 .000475 -45.7
+scale 3.85 6 3.85
+}
+Transform
+{
+children
+USE chsl_4
+translation 115 -6.1e-005 -18.4
+scale 3 6 3
+}
+Transform
+{
+children
+USE chsl_4
+translation 154 .000475 36.7
+scale 1.75 6 1.75
+}
+Transform
+{
+children
+USE chsl_4
+translation -42.9 .000475 -217
+scale 3.94 7.88 3.94
+}
+Transform
+{
+children
+USE chsl_4
+translation -95.1 .000475 -182
+scale 3 4.12 3
+}
+Transform
+{
+children
+LOD
+{
+range 1e+003
+level [
+Transform
+{
+children
+USE chsl_3 }
+Transform
+{
+children
+USE chsl_5
+}
+]
+}
+translation 73.1 .000235 207
+scale 1.29 1.29 1.29
+}
+]
+}
+Transform
+{
+children [
+Transform
+{
+children DEF _11 LOD {
+range [
+300 400
+]
+level [
+Group
+{
+children [
+Transform
+{
+children DEF a_12 Transform {
+children
+Shape
+{
+appearance
+Appearance
+{
+material DEF b_13 Material {
+}
+texture
+ImageTexture
+{
+url "wood13.gif"
+}
+}
+geometry
+IndexedFaceSet
+{
+coord
+Coordinate
+{ point [ -1.66 0 1.36 -.82 -.07 -.82 1.72 0 -1.8 .85 .12 .37 -.19
+0 -2.3 -.23 0 1.44 1.51 0 0 -2.16 0 -.8 -.36 1.68 -.26 -.48 2.1 -1.26 1.11 2.1 -1.26
+1.06 2.07 -.34 .32 2.12 -1.57 .26 1.6 .08 1.35 2.07 -.68 -.59 2.06 -.68 -.57 4.29
+.55 -.54 4.05 -.32 .65 4.05 -.32 .62 4.6 .75 .06 3.92 -.64 .03 4.6 .92 .83 4.65
+.1 -.72 4.65 .1 .06 5.43 .1 -.35 5.95 1.01 -.24 5.56 1.17 .03 5.57 1.45 -.02 6.12
+1.07 .36 5.78 1.33 .44 5.98 1.18 .1 .29 .61 .79 .7 .39 .06 6.6 -1.27 .06 5.83 -1.91
+.43 6 -1.78 .52 6.37 -1.55 -.42 6.37 -1.44 -.34 6.01 -1.75 -.72 .63 .18 1.32 .73
+-.47 1.03 .94 -1.31 .11 .81 -1.61 -.97 .74 -1.36 -1.03 .66 -.55 -1.14 .01 .18 -.48
+-.16 .46 .36 -.04 -1.48 -.45 .15 -1.44 1.13 -.13 -.74 -1.2 .01 -.29 -.45 .01 -1.43
+0 .3 -1.87 .02 7.48 -3.08 .1 6.81 -3.37 .42 6.97 -3.17 .38 7.26 -3.15 -.21 7.29
+-2.89 -.14 7.05 -3.28 .06 6.66 -3.34 -.28 6.73 -2.72 .06 6.29 -2.61 .46 6.65 -2.7
+.36 6.36 -2.61 .3 6.73 -3.11 -.21 6.41 -2.67 -.18 6.76 -3.07 -.08 5.67 -3.86 -.2
+5.8 -3.97 -.42 5.64 -3.63 -.22 5.63 -3.69 -.66 5.91 -3.82 -.55 5.78 -3.71 -.32 5.9
+-4.07 -.48 5.91 -3.95 -.74 5.11 -3.89 -.8 5.23 -3.93 -.96 5.11 -3.74 -.84 5.08 -3.78
+-1.05 5.34 -3.79 -1.01 5.23 -3.75 -.85 5.33 -3.96 -.95 5.34 -3.88 .4 6.94 -4.05
+.62 7.11 -3.79 .59 7.3 -3.82 .05 7.07 -3.84 .31 7.36 -3.92 .07 7.25 -3.78 .45 7.18
+-4.31 1.52 7.7 -4.53 1.49 7.69 -4.7 1.49 7.56 -4.51 1.6 7.51 -4.64 1.53 7.61 -4.76
+-.14 7.36 -5.04 -.25 7.29 -5.02 -.32 7.34 -4.94 -.27 7.44 -4.91 -.16 7.48 -4.97
+-.17 7.78 -5.68 -.2 7.75 -5.72 -.24 7.77 -5.73 -.25 7.82 -5.69 -.21 7.82 -5.66 2.4
+8.28 -4.49 2.38 8.27 -4.61 2.38 8.17 -4.47 2.45 8.14 -4.57 2.41 8.21 -4.65 .03 6.09
+1.37 .11 5.9 2.26 .26 6.05 2.16 .1 6.19 2.24 -.03 6.07 2.33 .36 7.33 2.11 .35 7.44
+2.06 .18 7.54 2.03 .12 7.39 2.08 -1.19 6.75 1.86 -.97 6.75 1.81 -1 6.84 1.69 -1.22
+6.81 1.74 .42 5.96 2.92 .53 6.05 2.88 .46 6.13 2.97 .37 6.06 3.01 -2.17 -.597 2
+-1.03 -.692 -.959 2.41 -.597 -2.29 -.179 -.597 -2.97 -.234 -.597 2.11 2.13 -.597
+.153 -2.85 -.597 -.932 -1.47 -.583 .397 -.573 -.814 .777 .567 -.651 -1.85 1.61 -.773
+-.85 -1.55 -.583 -.24 -.532 -.583 -1.79 1.23 -.434 .655 ] }
+coordIndex [ 23 16 26 25 -1 16 21 27 26 -1 24 23 25 28 -1 21 19 29 27 -1 19
+22 30 29 -1 22 24 28 30 -1 17 20 12 9 -1 20 18 10 12 -1 19 21 13 11 -1 21 16
+8 13 -1 18 22 14 10 -1 22 19 11 14 -1 23 17 9 15 -1 16 23 15 8 -1 11 13 31 32
+-1 18 20 34 35 -1 22 18 35 36 -1 24 22 36 33 -1 23 24 33 37 -1 20 17 38 34
+-1 17 23 37 38 -1 14 11 32 40 -1 10 14 40 41 -1 12 10 41 42 -1 9 12 42 43
+-1 31 13 8 39 -1 8 15 44 39 -1 15 9 43 44 -1 45 0 39 -1 39 0 46 -1 47 4 52 42
+-1 42 48 43 -1 41 47 42 -1 41 2 47 -1 49 2 41 -1 44 43 7 -1 43 1 7 -1 44 7 50
+-1 5 31 46 -1 31 39 46 -1 31 3 32 -1 31 5 3 -1 32 3 40 -1 3 6 40 -1 4 51 48
+-1 40 49 41 -1 40 6 49 -1 44 50 45 39 -1 42 52 48 -1 52 4 48 -1 48 1 43 -1 48
+51 1 -1 33 36 56 53 -1 37 33 53 57 -1 35 63 62 -1 35 34 61 63 -1 59 54 55 64
+-1 55 62 64 -1 34 38 65 61 -1 38 60 65 -1 60 58 66 -1 58 54 59 66 -1 64 62 67
+68 -1 63 61 69 70 -1 62 63 70 67 -1 65 60 71 72 -1 61 65 72 69 -1 59 64 68 73
+-1 66 59 73 74 -1 60 66 74 71 -1 68 67 75 76 -1 70 69 77 78 -1 67 70 78 75
+-1 72 71 79 80 -1 69 72 80 77 -1 73 68 76 81 -1 74 73 81 82 -1 71 74 82 79
+-1 60 57 58 -1 60 38 37 57 -1 36 35 62 56 -1 62 55 56 -1 55 54 83 84 -1 56 55
+84 85 -1 54 58 86 83 -1 53 56 85 87 -1 57 53 87 88 -1 58 57 88 86 -1 90 91 87
+85 -1 92 90 85 84 -1 93 92 84 83 -1 94 93 83 89 -1 91 94 89 87 -1 89 83 96 95
+-1 83 86 97 96 -1 86 88 98 97 -1 88 87 99 98 -1 87 89 95 99 -1 95 96 101 100
+-1 96 97 102 101 -1 97 98 103 102 -1 98 99 104 103 -1 99 95 100 104 -1 91 90
+105 106 -1 90 92 107 105 -1 92 93 108 107 -1 93 94 109 108 -1 94 91 106 109
+-1 27 29 112 111 -1 29 110 113 112 -1 26 27 111 114 -1 110 26 114 113 -1 29
+30 116 115 -1 30 28 117 116 -1 28 110 118 117 -1 110 29 115 118 -1 26 110 120
+119 -1 110 28 121 120 -1 25 26 119 122 -1 28 25 122 121 -1 111 112 124 123
+-1 112 113 125 124 -1 114 111 123 126 -1 113 114 126 125 -1 7 1 128 133 -1 0
+45 134 127 -1 46 0 127 135 -1 5 46 135 131 -1 4 47 136 130 -1 47 2 129 136
+-1 2 49 137 129 -1 49 6 132 137 -1 50 7 133 138 -1 45 50 138 134 -1 51 4 130
+139 -1 1 51 139 128 -1 3 5 131 140 -1 6 3 140 132 -1 ]
+texCoord
+TextureCoordinate
+{ point [ 1.54 -1.12 2.86 0 2.62 -.018 2.03 -.633 2.01
+-1.24 2.98 -.707 .742 0 1.62 .74 .856 .846 2.35 .963 2.58 .927 1.98 .932 2.09 .794
+2.75 .882 1.2 .917 1.5 1.77 2.03 1.86 1.29 1.89 1.36 2.54 1.56 2.54 2.05 2.57 3.06
+2.47 2.65 2.56 2.84 2.53 2.23 .401 2.56 .634 2.97 2.62 1.8 .422 3 .438 2.31 .573
+1.86 .502 .91 .442 1.31 .411 1.67 .047 1.71 -.301 1.98 .169 2.47 -.038 1.44 .047
+.118 .21 1.95 .218 3.13 3.14 2.25 2.39 2.72 2.45 2.13 3.35 3.03 2.74 3.28 1.77 2.57
+2.87 2.61 2.87 2.39 2.98 2.91 2.84 2.91 1.75 3.22 2.27 2.76 3.56 3.04 3.53 2.37
+3.62 3.18 2.57 3.1 3.57 3.34 3.45 2.97 2.28 2.89 4.08 3.12 4 2.91 4.08 2.51 4.14
+3.12 2.48 3.19 3.84 3.43 3.93 2.96 2.21 1.81 4.12 2.57 4.09 3.13 3.83 2.22 4.12
+3.21 3.87 2.66 4.12 2.55 4.11 2.95 2.47 3.13 2.44 2.73 2.44 2.28 2.39 2.69 2.44
+2.55 3.3 1.85 3.29 2.25 3.29 3.04 3.27 3.17 2.49 1.93 2.45 2.52 2.48 2.81 2.47 3.45
+1.22 3.18 1.19 3.03 2.54 2.46 1.16 2.76 1.17 2.36 2.62 1.99 3.68 2.66 3.65 1.19
+3.6 1.63 3.62 2.64 3.71 2.84 3.66 3.1 3.69 2.34 3.72 1.64 3.57 2.04 3.53 2.33 3.56
+1.36 3.57 1.99 4.32 2.67 4.3 1.27 4.33 1.64 4.3 2.2 1.56 1.07 1.68 2.68 1.68 2.88
+1.84 2.24 -.064 1.16 .21 2.97 .224 1.67 1.65 2.15 1.66 1.43 .861 1.3 .442 1.56 .128
+1.18 .122 1.47 .211 2.41 .262 2.01 .485 .361 .657 1.03 .029 .852 .594 .458 .222
+.74 -.514 2.35 .148 2.8 -.588 3.22 .089 1.29 1.88 1.29 2.51 1.09 2.5 2.09 2.47 1.62
+1.88 1.62 2.51 2.67 1.68 2.57 2.45 2.88 1.83 3.09 1.99 2.88 1.82 3.15 2.48 1.49
+2.93 1.68 2.87 1.27 2.89 1.66 2.47 1.79 2.95 1.96 2.96 2.39 2.96 2.63 2.87 2.79
+2.48 2.63 2.48 2.56 1.88 1.63 2.52 1.64 3.71 1.24 3.72 1.09 2.87 1.09 3.24 1.19
+3.72 1.15 4.03 .852 3.38 2.9 3.1 2.64 3.33 2.7 3.99 2.94 3.86 1.57 2.54 1.63 3.56
+2.12 2.41 2.13 2.39 2.46 2.36 .956 2.61 0 .052 1.75 -1.31 1.41 -.734 1.59 -1.49
+2.68 -1.08 2.54 -.734 2.88 -1.44 2.18 -1.11 1.98 -1.09 1.03 -.824 1.28 -.301 2.43
+-.626 2.45 -1.54 3.55 -.662 2.16 -1.42 2.87 -1.53 1.95 -1.09 2.49 -1.11 1.95 -.626
+2.38 -1.11 -.162 .545 .613 -.446 1.06 -1.36 .811 -.68 1.41 -.95 1.46 -.608 1.71
+-.608 ] }
+creaseAngle 3.14
+texCoordIndex
+[ 133 15 19 18 -1 15 16 20 19 -1 137 133 18 156 -1 16 155 22 20 -1 155 112 153
+154 -1 143 142 21 23 -1 116 117 11 118 -1 109 111 9 11 -1 155 16 12 10 -1 16
+15 7 12 -1 111 141 13 9 -1 112 155 10 13 -1 133 110 8 14 -1 15 17 14 7 -1 10
+12 24 25 -1 139 117 136 140 -1 141 139 140 26 -1 142 141 26 144 -1 133 137 138
+134 -1 117 116 148 136 -1 110 133 134 135 -1 13 10 25 28 -1 9 13 28 29 -1 11
+9 29 30 -1 118 11 30 119 -1 24 12 7 27 -1 7 14 32 27 -1 14 8 31 32 -1 114 0
+27 -1 27 0 113 -1 123 3 39 124 -1 30 120 119 -1 29 35 30 -1 29 1 35 -1 36 131
+132 -1 32 31 6 -1 127 128 129 -1 32 6 37 -1 4 24 34 -1 24 27 34 -1 24 2 25
+-1 24 4 115 -1 25 2 28 -1 2 5 28 -1 3 121 122 -1 28 36 29 -1 28 5 130 -1 32
+37 33 27 -1 124 39 122 -1 39 3 122 -1 125 126 127 -1 125 38 126 -1 144 26 164
+40 -1 134 138 146 147 -1 140 48 47 -1 140 136 150 151 -1 44 41 42 49 -1 42 47
+49 -1 136 148 149 150 -1 148 145 149 -1 159 160 163 -1 160 161 162 163 -1 49
+47 52 53 -1 48 46 52 54 -1 47 48 54 52 -1 50 45 55 56 -1 46 50 56 52 -1 44 49
+53 57 -1 51 44 57 58 -1 45 51 58 55 -1 53 52 59 60 -1 54 52 61 62 -1 52 54 62
+59 -1 56 55 63 64 -1 52 56 64 61 -1 57 53 60 65 -1 58 57 65 66 -1 55 58 66 63
+-1 159 147 160 -1 159 135 134 147 -1 26 140 152 164 -1 152 165 164 -1 42 41
+67 68 -1 164 165 166 167 -1 41 43 70 67 -1 40 164 167 71 -1 147 146 157 158
+-1 160 147 158 70 -1 74 75 71 69 -1 76 74 69 68 -1 77 76 68 67 -1 78 77 67 73
+-1 75 78 73 71 -1 73 67 80 79 -1 67 70 81 80 -1 70 72 79 81 -1 72 71 82 79
+-1 71 73 79 82 -1 79 80 84 83 -1 80 81 85 84 -1 81 79 86 85 -1 79 82 83 86
+-1 82 79 83 83 -1 75 74 87 88 -1 74 76 89 87 -1 76 77 90 89 -1 77 78 91 90
+-1 78 75 88 91 -1 20 22 94 93 -1 22 173 95 94 -1 19 20 93 96 -1 173 19 96 95
+-1 22 23 98 97 -1 23 21 99 98 -1 21 92 100 99 -1 92 22 97 100 -1 19 170 102
+101 -1 171 172 103 102 -1 18 19 101 104 -1 168 18 104 169 -1 93 94 106 105
+-1 94 95 107 106 -1 96 93 105 108 -1 95 96 108 107 -1 129 128 194 174 -1 0 114
+195 196 -1 113 0 175 185 -1 4 34 176 177 -1 3 123 178 193 -1 35 1 179 192
+-1 131 36 181 191 -1 130 5 180 190 -1 37 6 197 198 -1 33 37 199 200 -1 121 3
+182 183 -1 126 38 183 184 -1 115 4 186 187 -1 5 2 188 189 -1 ]
+}
+}
+}
+}
+Transform
+{
+children
+Shape
+{
+appearance
+Appearance
+{
+material USE b_13
+texture
+ImageTexture
+{
+url "foliage.gif"
+}
+textureTransform
+TextureTransform
+{
+scale 3 3
+}
+}
+geometry
+IndexedFaceSet
+{
+coord
+Coordinate
+{ point [ -1.36 9.88 -3.02 -1.83 6.55 -3.09 2.73 9.88 -1.96 3.04
+6.55 -1.86 4.32 10.6 -6.91 4.42 7.27 -7.32 -.56 10.4 -8.37 -.45 7.27 -8.55 .06 8.05
+-.84 5.43 8.58 -3.94 1.15 11.4 -4.65 2.43 9.19 -9.68 1.33 5.72 -5.35 -2.94 9.04
+-6.25 -.87 8.76 -9.27 -2.53 8.14 -2.45 3.35 8.14 -.96 5.02 9.01 -7.55 4.12 10.6
+-4.01 2.01 10.1 -7.59 -1.15 10.4 -5.49 .35 10.2 -1.46 .47 6.13 -1.96 -1.63 6.57
+-5.99 2.14 7 -8.54 4.25 6.57 -4.51 -1.92 6.28 -4.45 -3.34 5.27 -5.18 -3.07 5.27
+-3.24 -2.36 5.5 -6.6 -2.97 4.45 -5.01 -1.67 5.27 -1.87 -1.1 5.96 -2.33 .02 5.27
+-1.84 -1.59 4.45 -2.26 .85 5.27 -3.24 .21 5.98 -3.08 .73 5.27 -5.15 .43 4.45 -3.41
+-.67 5.5 -6.57 -.61 6.48 -5.38 -.9 4.45 -5.79 -.07 6.35 -4.31 -1.35 6.53 -5.13 -1.64
+6.29 -3.23 -.36 5.93 -2.36 -.34 4.27 -2.54 -1.17 3.85 -4.2 -2.5 4.27 -3.52 -2 4.27
+-5.85 .17 4.27 -4.87 -2.33 10.9 1.36 -2.7 9.55 .04 -4.72 8.61 2.69 .55 9.38 -.41
+-1.77 6.67 .11 -4.29 7.43 6.04 -3.65 9.12 6.34 -1.71 6.69 8.12 -3.65 6 4.99 1.54
+6.85 7.68 .84 8.61 7.1 3.57 7.79 5.02 1.18 5.52 6.35 3.13 8.97 1.67 2.5 10.4 2.72
+1.65 7.28 1.35 2.34 9.79 5.49 -.62 10.9 4.45 .22 10.9 1.52 -3.49 10.4 3.85 -1.37
+9.02 7.67 -1.37 5.26 6.05 -.42 5.53 3.28 -3.49 6.61 2.23 .19 7.2 .16 2.34 6.03 3.86
+] }
+coordIndex [ 6 14 13 -1 14 7 13 -1 7 14 11 -1 14 6 11 -1 1 15 13 -1 15 0 13
+-1 0 15 8 -1 15 1 8 -1 3 16 8 -1 16 2 8 -1 2 16 9 -1 16 3 9 -1 5 17 9 -1 17
+4 9 -1 4 17 11 -1 17 5 11 -1 2 9 18 -1 9 4 18 -1 2 18 10 -1 18 4 10 -1 6 10
+19 -1 10 4 19 -1 4 11 19 -1 11 6 19 -1 6 20 10 -1 20 0 10 -1 6 13 20 -1 13 0
+20 -1 0 21 10 -1 21 2 10 -1 0 8 21 -1 8 2 21 -1 1 22 8 -1 22 3 8 -1 12 3 22
+-1 7 23 13 -1 23 1 13 -1 23 7 12 -1 7 24 12 -1 24 5 12 -1 5 24 11 -1 24 7 11
+-1 5 25 12 -1 25 3 12 -1 3 25 9 -1 25 5 9 -1 26 27 28 -1 27 26 29 -1 27 30 28
+-1 30 27 29 -1 31 32 28 -1 32 31 33 -1 34 31 28 -1 31 34 33 -1 35 36 33 -1 36
+35 37 -1 38 35 33 -1 35 38 37 -1 39 40 37 -1 40 39 29 -1 41 39 37 -1 39 41 29
+-1 36 37 42 -1 37 40 42 -1 40 29 43 -1 29 26 43 -1 28 32 44 -1 26 28 44 -1 32
+33 45 -1 33 36 45 -1 34 46 33 -1 34 47 46 -1 46 38 33 -1 47 38 46 -1 48 34 28
+-1 34 48 47 -1 30 48 28 -1 48 30 47 -1 49 41 47 -1 41 49 29 -1 30 49 47 -1 49
+30 29 -1 50 38 47 -1 38 50 37 -1 41 50 47 -1 50 41 37 -1 51 52 53 -1 52 51 54
+-1 52 55 53 -1 55 52 54 -1 56 57 53 -1 57 56 58 -1 59 56 53 -1 56 59 58 -1 60
+61 58 -1 61 60 62 -1 63 60 58 -1 60 63 62 -1 64 65 62 -1 65 64 54 -1 66 64 62
+-1 64 66 54 -1 61 62 67 -1 61 67 68 -1 62 65 67 -1 67 65 68 -1 68 65 69 -1 65
+54 69 -1 51 68 69 -1 54 51 69 -1 70 57 68 -1 53 57 70 -1 51 70 68 -1 51 53 70
+-1 57 71 68 -1 57 58 71 -1 71 61 68 -1 58 61 71 -1 59 72 58 -1 59 73 72 -1 72
+63 58 -1 73 63 72 -1 74 59 53 -1 59 74 73 -1 55 74 53 -1 74 55 73 -1 66 75 54
+-1 75 55 54 -1 76 63 73 -1 63 76 62 -1 66 76 73 -1 76 66 62 -1 75 66 73 55
+-1 ]
+texCoord
+TextureCoordinate
+{ point [ 0 1 0 0 1 1 1 0 .5 .5 1 .5 0 .5 .5 1 .5 0 .572
+.464 1 .732 .394 0 0 .476 ] }
+solid FALSE
+creaseAngle 3.14
+texCoordIndex
+[ 0 6 4 -1 6 1 4 -1 3 5 4 -1 5 2 4 -1 3 5 4 -1 5 2 4 -1 0 6 4 -1 6 1 4 -1 3
+5 4 -1 5 2 4 -1 0 6 4 -1 6 1 4 -1 3 5 4 -1 5 2 4 -1 0 6 4 -1 6 1 4 -1 0 4 7
+-1 4 2 7 -1 3 5 4 -1 5 2 4 -1 0 4 7 -1 4 2 7 -1 0 4 7 -1 4 2 7 -1 0 6 4 -1 6
+1 4 -1 0 4 7 -1 4 2 7 -1 1 8 4 -1 8 3 4 -1 0 4 7 -1 4 2 7 -1 1 8 4 -1 8 3 4
+-1 4 2 7 -1 1 8 4 -1 8 3 4 -1 6 1 4 -1 1 8 4 -1 8 3 4 -1 1 8 4 -1 8 3 4 -1 3
+5 4 -1 5 2 4 -1 1 8 4 -1 8 3 4 -1 0 6 4 -1 5 2 4 -1 6 1 4 -1 3 5 4 -1 5 2 4
+-1 0 6 4 -1 3 5 4 -1 6 1 4 -1 5 2 4 -1 0 6 4 -1 3 5 4 -1 6 1 4 -1 5 2 4 -1 0
+6 4 -1 3 5 4 -1 6 1 4 -1 0 4 7 -1 4 2 7 -1 0 4 7 -1 4 2 7 -1 4 2 7 -1 0 4 7
+-1 0 4 7 -1 4 2 7 -1 1 8 4 -1 0 4 7 -1 8 3 4 -1 4 2 7 -1 8 3 4 -1 0 6 4 -1 1
+8 4 -1 6 1 4 -1 8 3 4 -1 1 8 4 -1 1 8 4 -1 8 3 4 -1 5 2 4 -1 1 8 4 -1 3 5 4
+-1 8 3 4 -1 0 6 4 -1 5 2 4 -1 6 1 4 -1 3 5 4 -1 5 2 4 -1 0 6 4 -1 3 5 4 -1 6
+1 4 -1 5 2 4 -1 0 6 4 -1 3 5 4 -1 6 1 4 -1 5 2 4 -1 0 6 4 -1 3 5 4 -1 6 1 4
+-1 0 4 7 -1 3 5 4 -1 4 2 7 -1 5 2 4 -1 4 2 7 -1 0 4 7 -1 0 4 7 -1 4 2 7 -1 6
+1 4 -1 4 2 7 -1 0 6 4 -1 0 4 7 -1 1 8 4 -1 0 4 7 -1 8 3 4 -1 4 2 7 -1 1 8 4
+-1 0 4 7 -1 8 3 4 -1 4 2 7 -1 8 3 4 -1 0 6 4 -1 1 8 4 -1 6 1 4 -1 1 8 4 -1 8
+3 4 -1 5 2 4 -1 1 8 4 -1 3 5 4 -1 8 3 4 -1 9 10 11 12 -1 ]
+}
+}
+}
+]
+}
+Group
+{
+children
+Transform
+{
+children USE a_12
+}
+}
+USE chsl_5
+]
+}
+translation 121 1.21 178
+scale 1.49 1.49 1.49
+}
+Transform
+{
+children USE _11
+translation 131 1.14 157
+rotation 0 1 0 .967
+scale 1.4 1.4 1.4
+}
+Transform
+{
+children USE _11
+translation 160 .814 155
+}
+Transform
+{
+children USE _11
+translation 33.7 1.1 -122
+rotation 0 1 0 1.42
+scale 1.36 1.36 1.36
+}
+Transform
+{
+children USE _11
+translation 39.2 .814 -153
+rotation 0 -1 0 .364
+}
+Transform
+{
+children USE _11
+translation 47.2 1.52 -90.9
+scale 1.87 1.87 1.87
+}
+Transform
+{
+children USE _11
+translation 11.3 1.41 -61.2
+rotation 0 1 0 .88
+scale 1.73 1.73 1.73
+}
+Transform
+{
+children USE _11
+translation 11.3 .651 -101
+rotation 0 -1 0 .443
+scale .8 .8 .8
+}
+Transform
+{
+children USE _11
+translation -48.6 1.49 248
+scale 1.29 1.83 1.24
+}
+Transform
+{
+children USE _11
+translation -83.6 .814 400
+}
+Transform
+{
+children USE _11
+translation -107 .921 411
+rotation 0 1 0 .926
+scale 1.13 1.13 1.13
+}
+Transform
+{
+children USE _11
+translation 93.3 .814 412
+}
+Transform
+{
+children USE _11
+translation 74.2 1.21 -327
+scale 1.48 1.48 1.48
+}
+Transform
+{
+children USE _11
+translation 94.3 .814 -308
+rotation 0 1 0 2.77
+}
+]
+}
+

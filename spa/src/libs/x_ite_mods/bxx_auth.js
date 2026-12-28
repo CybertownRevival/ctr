@@ -93,6 +93,7 @@
 
         // Gah this is ugly.... It should also be routable as a definitionfield
         Object.defineProperty(b, 'viewpointPosition', {
+            configurable: true, // bxx_game.js extends this
             get: function () { return this.activeViewpoint_._value.userPosition },
             set: function (val) {
                 this.activeViewpoint_._value.position_ = val;
@@ -102,6 +103,7 @@
             }
         });
         Object.defineProperty(b, 'viewpointOrientation', {
+            configurable: true, // bxx_game.js extends this
             get: function () { return this.activeViewpoint_._value.userOrientation },
             set: function (val) {
                 this.activeViewpoint_._value.orientation_ = val;

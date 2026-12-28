@@ -15,6 +15,7 @@ import WorldBrowserPage from "./pages/world-browser/WorldBrowserPage.vue";
 import WorldBrowserTools from "./pages/world-browser/WorldBrowserTools.vue";
 import CityMapPage from "./pages/CityMapPage.vue";
 import FundboxPage from "./pages/Fundbox.vue";
+import OutlandsScore from "./pages/outlands/OutlandsScore.vue";
 import InformationPage from "./pages/Information.vue";
 import NeighborhoodPage from "./pages/neighborhood/NeighborhoodPage.vue";
 import NeighborhoodMapPage from "./pages/neighborhood/NeighborhoodMapPage.vue";
@@ -395,6 +396,15 @@ export default [
     },
     name: "user-home",
     meta: { wrapper: true },
+  },
+  {
+    path: "/outlands/score",
+    component: OutlandsScore,
+    name: "outlands-score",
+    meta: {
+      title: "Outlands Score",
+      wrapper: false,
+    },
   },
   {
     path: "/messageboard/:place_id",

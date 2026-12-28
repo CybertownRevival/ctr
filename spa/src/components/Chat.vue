@@ -346,6 +346,10 @@ export default Vue.extend<ChatData, ChatMethods, ChatComputed, Record<string, an
     clickId: {
       default: null,
     },
+    canBeamTo: {
+      type: Boolean,
+      default: true,
+    },
   },
   data(): ChatData {
     return {
@@ -622,7 +626,7 @@ export default Vue.extend<ChatData, ChatMethods, ChatComputed, Record<string, an
           this.menuRequestBackpack = true;
           this.menuWhisper = true;
           if(this.$store.data.view3d){
-            this.menuBeamTo = true;
+            this.menuBeamTo = this.canBeamTo;
           }
         }
       }
@@ -647,7 +651,7 @@ export default Vue.extend<ChatData, ChatMethods, ChatComputed, Record<string, an
           this.menuTake = true;
         }
         if(this.$store.data.view3d){
-          this.menuBeamTo = true;
+          this.menuBeamTo = this.canBeamTo;
           if(
             this.$store.data.user.id === this.memberId ||
             this.canModify

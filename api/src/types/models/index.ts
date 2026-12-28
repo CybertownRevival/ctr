@@ -22,3 +22,4 @@ export * from './messageboard.model';
 export * from './inbox.model';
 export * from './virtual-pet.model';
 export * from './fundbox.model';
+export * from './outlands-match.model';
