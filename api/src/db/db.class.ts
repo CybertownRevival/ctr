@@ -43,6 +43,9 @@ export class Db {
   get objectInstance() {
     return this.knex<Models.ObjectInstance, Models.ObjectInstance[]>('object_instance');
   }
+  get outlandsMatch() {
+    return this.knex<Models.OutlandsMatch, Models.OutlandsMatch[]>('outlands_match');
+  }
   get place() {
     return this.knex<Models.Place, Models.Place[]>('place');
   }

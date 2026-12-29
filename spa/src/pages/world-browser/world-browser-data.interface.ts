@@ -25,4 +25,11 @@ export interface WorldBrowserData {
     force2d: boolean;
     pet: any;
     clickId: string;
+    outlandsPass: any;
+    outlandsTeam: string | null;
+    outlandsNotice: string;
+    showChat: boolean;
+    stopGame: (() => void) | null;
+    listening3D: boolean;
+    wasBeamedOut: boolean;
 }

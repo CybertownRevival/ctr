@@ -28,7 +28,7 @@
         :style="$store.data.isUser && this.$route.meta.wrapper ? 'height: calc(100vh - 70px) !important' : 'height: 100vh !important'"
       >
         <!--Content-->
-        <div class="flex flex-1">
+        <div class="flex flex-1 overflow-y-auto">
           <router-view
             v-if="this.$route.name !== 'world-browser' &&
             this.$route.name !== 'user-home'" />
@@ -312,6 +312,10 @@ export default Vue.extend({
           slug: "theatre",
         },
         {
+          title: "Outlands",
+          slug: "outlands",
+        },
+        {
           title: "(more coming soon)",
           slug: "",
         },
@@ -320,10 +324,6 @@ export default Vue.extend({
                 {
                     'title': 'Employment Office',
                     "slug": "employment"
-                },
-                {
-                    'title': 'Outlands',
-                    "slug": "outlands"
                 },
                 {
                     'title': 'Le Cafe',
@@ -466,6 +466,7 @@ export default Vue.extend({
     require("./libs/x_ite_mods/default_gravity.js");
     require("./libs/x_ite_mods/extend_context_menu.js");
     require("./libs/x_ite_mods/bxx_auth.js");
+    require("./libs/x_ite_mods/bxx_game.js");
     //require('./libs/x_ite_mods/fix_stairs.js');
   },
   computed: {

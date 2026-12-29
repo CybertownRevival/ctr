@@ -18,3 +18,4 @@ export * from './place.controller';
 export * from './vote.controller';
 export * from './live-event.controller';
 export * from './fundbox.controller';
+export * from './outlands.controller';

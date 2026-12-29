@@ -71,7 +71,7 @@ export async function seed(knex: Knex): Promise<void> {
       description: 'outlands',
       slug: 'outlands',
       assets_dir: '/ne_game/',
-      world_filename: 'vrml/ne_game.wrl',
+      world_filename: 'vrml/outlands.wrl',
     },
     {
       name: 'cafe',

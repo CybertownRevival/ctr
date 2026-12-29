@@ -22,3 +22,4 @@ export * from './vote/vote.service';
 export * from './news/news.service';
 export * from './live-event/live-event.service';
 export * from './fundbox/fundbox.service';
+export * from './outlands/outlands.service';

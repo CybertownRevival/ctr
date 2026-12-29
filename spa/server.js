@@ -11,6 +11,7 @@ const path = require("path");
 const jwt = require("jsonwebtoken");
 const package = require("./package.json");
 const badwords = require("badwords-list");
+const createOutlands = require("./outlands");
 const USERS = new Map();
 
 function webhookMessage(from, message) {
@@ -77,6 +78,54 @@ function getPrimaryRole(token) {
     });
 }
 
+function outlandsApi(endpoint, body, token) {
+    // The API shares our JWT secret, and only accepts these calls with a token signed by it.
+    const gameToken = jwt.sign({ service: "outlands" }, process.env.JWT_SECRET, { expiresIn: 60 });
+    const content = JSON.stringify(body);
+    return new Promise((resolve, reject) => {
+        const req = http.request({
+            hostname: "ct-api",
+            port: 3000,
+            path: `/api/outlands/game/${endpoint}`,
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Content-Length": Buffer.byteLength(content),
+                gametoken: gameToken,
+                apitoken: token || "",
+            },
+        }, (res) => {
+            let text = "";
+            res.on("data", (chunk) => {
+                text += chunk;
+            });
+            res.on("end", () => {
+                try {
+                    const data = JSON.parse(text);
+                    if (res.statusCode === 200) resolve(data);
+                    else reject(new Error(data.error || "Outlands request failed"));
+                } catch (error) {
+                    reject(new Error("Outlands is not available right now."));
+                }
+            });
+        });
+        req.on("error", () => reject(new Error("Outlands is not available right now.")));
+        req.setTimeout(3000, () => req.destroy(new Error("Outlands request timed out")));
+        req.end(content);
+    });
+}
+
+const outlands = createOutlands(io, USERS, {
+    enter: async (token, request) => {
+        const member = validJwt(token);
+        if (!member) throw new Error("Only Cybertown citizens can enter Outlands.");
+        const result = await outlandsApi("enter", request, token);
+        return { ...result, username: member.username };
+    },
+    addPoint: (mode, team) => outlandsApi("point", { mode, team }),
+});
+setInterval(outlands.checkClouds, 250);
+
 app.use(express.static("dist"));
 
 // serves the SPA
@@ -101,8 +150,12 @@ io.on("connection", async function(socket) {
     socket.on("JOIN", (data) => {
         const tokenData = validJwt(data.token);
         if (tokenData) {
-            const { room } = data;
-            USERS.get(socket).avatar = tokenData.avatar;
+            // game rooms are only entered through the Outlands entry check
+            if (String(data.room).startsWith("outlands:")) return;
+            const game = outlands.join(socket, data.room);
+            const room = game ? game.room : data.room;
+            const avatar = game ? game.avatar : tokenData.avatar;
+            USERS.get(socket).avatar = avatar;
             USERS.get(socket).room = room;
             USERS.get(socket).username = tokenData.username;
             USERS.get(socket).token = data.token;
@@ -110,7 +163,7 @@ io.on("connection", async function(socket) {
             // inform other members of the room that someone joined
             socket.to(room).emit("AV:new", {
                 id: socket.id,
-                avatar: tokenData.avatar,
+                avatar,
                 username: tokenData.username,
             });
 
@@ -163,8 +216,11 @@ io.on("connection", async function(socket) {
         }
     });
 
+    socket.on("OUTLANDS:ENTER", (request, reply) => outlands.enter(socket, request, reply));
+
     //handle shared events
     socket.on("SE", function(msg) {
+        if (outlands.sharedEvent(socket, msg)) return;
         console.log(msg);
         io.to(USERS.get(socket).room).emit("SE", msg);
     });
@@ -249,6 +305,7 @@ io.on("connection", async function(socket) {
 
     socket.on("unsubscribe", () => {
         const user = USERS.get(socket);
+        outlands.leave(socket);
         socket.leave(user.room);
         socket.to(user.room).emit("AV:del", {
             id: socket.id,
@@ -262,6 +319,7 @@ io.on("connection", async function(socket) {
     //handle disconnection from the socket.
     socket.on("disconnect", function() {
         const user = USERS.get(socket);
+        outlands.leave(socket);
         io.to(user?.room).emit("AV:del", {
             id: socket.id,
             username: user.username,

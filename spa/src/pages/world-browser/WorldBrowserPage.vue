@@ -11,9 +11,13 @@
     </div>
     <div id="world" class="world w-full flex-1" style="" v-show="this.$store.data.view3d && !force2d"></div>
     <div v-show="!this.$store.data.view3d || force2d" class="w-full flex-1">
-      <component :is="mainComponent"></component>
+      <component
+        :is="mainComponent"
+        v-bind="outlandsNotice ? { notice: outlandsNotice } : {}"
+        @enter-outlands="enterOutlands"
+      ></component>
     </div>
-    <div class="flex flex-none h-1/3 bg-chat">
+    <div v-if="showChat" class="flex flex-none h-1/3 bg-chat">
       <chat
         ref="chat"
         v-if="loaded"
@@ -21,6 +25,7 @@
         :shared-event="sharedEvent"
         :shared-objects="sharedObjects"
         :clickId="clickId"
+        :can-beam-to="canBeamTo"
         @move-object="moveObject"
         @beam-to="beamTo"
         @drop-object="dropObject"
@@ -42,6 +47,7 @@ import {
   debugMsg,
   environment,
 } from "@/helpers";
+import { startOutlands } from "@/libs/outlands";
 import { WorldBrowserData } from "./world-browser-data.interface";
 
 export default Vue.extend({
@@ -69,9 +75,38 @@ export default Vue.extend({
       force2d: false,
       pet: null,
       clickId: null,
+      outlandsPass: null,
+      outlandsTeam: null,
+      outlandsNotice: "",
+      showChat: true,
+      stopGame: null,
+      listening3D: false,
+      wasBeamedOut: false,
     };
   },
   methods: {
+    /** The socket server let this player in, so load the arena. */
+    enterOutlands(pass): void {
+      this.outlandsPass = pass;
+      this.outlandsNotice = "";
+      // The game needs 3D. Switching it on loads the place, so don't load it twice.
+      if (this.$store.data.view3d) this.loadAndJoinPlace();
+      else this.$store.methods.setView3d(true);
+    },
+    endGame(): void {
+      if (this.stopGame) this.stopGame();
+      this.stopGame = null;
+    },
+    onOutlandsBooted(event): void {
+      this.outlandsNotice = "A Game Master removed you from the game for unfair play. "
+        + `You can return in ${event.seconds} seconds.`;
+      this.loadAndJoinPlace();
+    },
+    onOutlandsScore(score): void {
+      const game = this.browser && X3D.getBrowser(this.browser).bxxGame;
+      if (game && game.showScore && this.wasBeamedOut) game.showScore(score.blue, score.red);
+      this.wasBeamedOut = false;
+    },
     addPet(data): void {
       let userPosition = this.position;
       let userRotation = this.rotation;
@@ -223,7 +258,20 @@ export default Vue.extend({
       this.force2d = false;
 
       if (this.$store.data.place) this.$socket.leaveRoom(this.$store.data.place.id);
+      this.endGame();
+      this.users = {};
+      const outlandsPass = this.outlandsPass;
+      this.outlandsPass = null;
+      this.outlandsTeam = outlandsPass ? outlandsPass.team : null;
       await this.getPlace();
+
+      // Outlands starts on its entry page, where players choose a team
+      const isOutlandsEntry = this.$store.data.place.slug === "outlands" && !outlandsPass;
+      if(isOutlandsEntry){
+        this.force2d = true;
+      }
+      // The entry page has no chat, it starts when the player enters the arena
+      this.showChat = !isOutlandsEntry;
 
       if(this.$store.data.place.slug === "clubdir"){
         this.force2d = true;
@@ -240,7 +288,9 @@ export default Vue.extend({
         browser.replaceWorld(null);
       }
       if(this.$store.data.view3d && !this.force2d) {
-        const browser = await this.startX3D();
+        // Close the 2D page, so it doesn't keep running behind the 3D world
+        this.mainComponent = null;
+        const browser = await this.startX3D(outlandsPass);
         this.loaded = true;
         this.startX3DListeners(browser);
       } else {
@@ -263,6 +313,9 @@ export default Vue.extend({
       this.joinPlace();
     },
     async unloadPlace(): Promise<void> {
+      this.endGame();
+      this.mainComponent = null;
+      this.outlandsNotice = "";
       if (this.$store.data.place) this.$socket.leaveRoom(this.$store.data.place.id);
       const browser = X3D.getBrowser(this.browser);
       browser.replaceWorld(null);
@@ -270,7 +323,7 @@ export default Vue.extend({
     async joinPlace(): Promise<void> {
       await this.$socket.joinRoom(this.$store.data.place.id, this.$store.data.user.token);
       this.debugMsg("joined room success", this.$store.data.place.id);
-      if(this.$store.data.view3d){
+      if(this.$store.data.view3d && !this.force2d){
         const { viewpointPosition, viewpointOrientation } = X3D.getBrowser(this.browser);
         this.$socket.emit("AV", {
           detail: {
@@ -337,6 +390,7 @@ export default Vue.extend({
       });
     },
     beamTo(id): void {
+      if (!this.canBeamTo) return;
       let target;
       let position;
       let rotation;
@@ -433,8 +487,9 @@ export default Vue.extend({
         !this.users[event.id].loading &&
         !this.users[event.id].loaded
       ) {
-        const { directory, filename } = event.avatar;
-        const avURL = `/assets/avatars/${directory}/${filename}`;
+        const { directory, filename, url } = event.avatar;
+        const avURL = url || `/assets/avatars/${directory}/${filename}`;
+        this.users[event.id].username = event.username;
 
         this.users[event.id].loading = true;
         loadInlineAsync(browser, avURL).then((avInline) => {
@@ -508,6 +563,7 @@ export default Vue.extend({
     },
     onAvatarRemoved(event): void {
       const { id } = event;
+      if (!this.users[id]) return;
 
       if (this.users[id].inline) {
         X3D.getBrowser(this.browser)
@@ -522,7 +578,9 @@ export default Vue.extend({
       delete this.users[id];
     },
     onSharedEvent(event): void {
-      for (const node of this.eventNodeMap.get(event.name)) {
+      if (event.name === "BeamerEvent") this.wasBeamedOut = true;
+      const nodes = this.eventNodeMap && this.eventNodeMap.get(event.name) || [];
+      for (const node of nodes) {
         node[`${event.type  }FromServer`] = this.TYPES[event.type].fromJSON(
           event.value,
         );
@@ -658,16 +716,23 @@ export default Vue.extend({
             y: vec3f.y,
             z: vec3f.z,
           }),
-          fromJSON: (vec3f) => new X3D.SFVec2f(vec3f.x, vec3f.y, vec3f.z),
+          fromJSON: (vec3f) => new X3D.SFVec3f(vec3f.x, vec3f.y, vec3f.z),
         },
       };
       try {
         sharedZone = X3D.getBrowser().currentScene.getNamedNode("SharedZone");
       } catch (e) {
+        this.eventNodeMap = null;
         return;
       }
 
       this.eventNodeMap = new Map();
+      if (X3D.getBrowser().bxxGame) {
+        // Contact counts gestures from 0, avatars from 1
+        sharedZone.addFieldCallback("myAvatarGestureToServer", {}, gesture => {
+          this.$socket.emit("AV", { gesture: gesture + 1 });
+        });
+      }
 
       for (const eventNode of Array.from<any>(sharedZone.events)) {
         for (const typeName of Object.keys(this.TYPES)) {
@@ -735,19 +800,33 @@ export default Vue.extend({
         }
       });
       this.$socket.on("SO", event => this.onSharedObjectEvent(event));
+      this.$socket.on("OUTLANDS:SCORE", score => this.onOutlandsScore(score));
+      this.$socket.on("OUTLANDS:BOOTED", event => this.onOutlandsBooted(event));
     },
     start3DSocketListeners(): void {
+      // The socket outlives the world, so listen once and not again for every world
+      if (this.listening3D) return;
+      this.listening3D = true;
       this.$socket.on("AV", event => this.onAvatarMoved(event));
       this.$socket.on("AV:del", event => this.onAvatarRemoved(event));
       this.$socket.on("AV:new", event => this.onAvatarAdded(event));
       this.$socket.on("SE", event => this.onSharedEvent(event));
     },
-    async startX3D(): Promise<any> {
+    async startX3D(outlandsPass = null): Promise<any> {
       if (!this.browser) {
         this.browser = X3D.createBrowser();
         document.querySelector("#world").appendChild(this.browser);
       }
       const browser = X3D.getBrowser(this.browser);
+      if (outlandsPass) {
+        this.stopGame = startOutlands(
+          browser,
+          document.querySelector("#world"),
+          outlandsPass,
+          this.$store.data.user.username,
+          () => this.users,
+        );
+      }
       browser.loadURL(new X3D.MFString(this.worldUrl), "");
       return new Promise((resolve, reject) => {
         browser.addBrowserCallback({}, eventType => {
@@ -805,6 +884,10 @@ export default Vue.extend({
     },
   },
   computed: {
+    /** Outlands players have to walk, only its Game Masters can jump to someone. */
+    canBeamTo(): boolean {
+      return this.$store.data.place.slug !== "outlands" || this.outlandsTeam === "gm";
+    },
     worldUrl(): string {
       const { assets_dir, world_filename } = this.$store.data.place;
       return `/assets/worlds/${assets_dir}${world_filename}`;
@@ -818,6 +901,8 @@ export default Vue.extend({
       }
     },
     "$store.data.view3d": function () {
+      // The Outlands entry page is the same in 2D and 3D, so keep what was filled in
+      if (this.force2d && this.$store.data.place.slug === "outlands" && !this.outlandsPass) return;
       if (this.$route.name === "world-browser" || this.$route.name === "user-home"
           || this.$route.name === "club-page" && this.$store.data.x3dReady) {
         this.loadAndJoinPlace();

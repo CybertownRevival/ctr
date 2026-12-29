@@ -67,6 +67,14 @@
 
     </span>
 
+    <button
+      v-if="$store.data.place.slug === 'outlands'"
+      class="btn-ui"
+      v-on:click="opener('#/outlands/score')"
+    >
+      Score
+    </button>
+
     <br />
 
     <div v-if="$store.data.place.slug === 'mall'">

@@ -19,3 +19,4 @@ export * from './inbox.routes';
 export * from './live-event.routes';
 export * from './vote.routes';
 export * from './fundbox.routes';
+export * from './outlands.routes';
