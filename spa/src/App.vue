@@ -28,7 +28,7 @@
         :style="$store.data.isUser && this.$route.meta.wrapper ? 'height: calc(100vh - 70px) !important' : 'height: 100vh !important'"
       >
         <!--Content-->
-        <div class="flex flex-1">
+        <div class="flex flex-1 overflow-y-auto">
           <router-view
             v-if="this.$route.name !== 'world-browser' &&
             this.$route.name !== 'user-home'" />

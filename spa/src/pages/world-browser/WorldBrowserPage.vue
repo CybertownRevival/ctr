@@ -17,7 +17,7 @@
         @enter-outlands="enterOutlands"
       ></component>
     </div>
-    <div class="flex flex-none h-1/3 bg-chat">
+    <div v-if="showChat" class="flex flex-none h-1/3 bg-chat">
       <chat
         ref="chat"
         v-if="loaded"
@@ -78,6 +78,7 @@ export default Vue.extend({
       outlandsPass: null,
       outlandsTeam: null,
       outlandsNotice: "",
+      showChat: true,
       stopGame: null,
       listening3D: false,
       wasBeamedOut: false,
@@ -265,9 +266,12 @@ export default Vue.extend({
       await this.getPlace();
 
       // Outlands starts on its entry page, where players choose a team
-      if(this.$store.data.place.slug === "outlands" && !outlandsPass){
+      const isOutlandsEntry = this.$store.data.place.slug === "outlands" && !outlandsPass;
+      if(isOutlandsEntry){
         this.force2d = true;
       }
+      // The entry page has no chat, it starts when the player enters the arena
+      this.showChat = !isOutlandsEntry;
 
       if(this.$store.data.place.slug === "clubdir"){
         this.force2d = true;
@@ -284,6 +288,8 @@ export default Vue.extend({
         browser.replaceWorld(null);
       }
       if(this.$store.data.view3d && !this.force2d) {
+        // Close the 2D page, so it doesn't keep running behind the 3D world
+        this.mainComponent = null;
         const browser = await this.startX3D(outlandsPass);
         this.loaded = true;
         this.startX3DListeners(browser);
@@ -308,6 +314,7 @@ export default Vue.extend({
     },
     async unloadPlace(): Promise<void> {
       this.endGame();
+      this.mainComponent = null;
       this.outlandsNotice = "";
       if (this.$store.data.place) this.$socket.leaveRoom(this.$store.data.place.id);
       const browser = X3D.getBrowser(this.browser);

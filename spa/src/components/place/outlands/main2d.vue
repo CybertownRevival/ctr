@@ -34,7 +34,7 @@
 
       <p class="my-3">Choose your player to enter.</p>
       <button
-        v-for="player in players"
+        v-for="player in availablePlayers"
         :key="player.image"
         :disabled="busy"
         :title="player.label"
@@ -49,9 +49,6 @@
         />
       </button>
 
-      <p v-if="staff" class="my-3">
-        <button class="btn-ui" :disabled="busy" @click="enter('gm', 'm')">Game Master</button>
-      </p>
       <p v-if="error" class="text-red-500 my-3">{{ error }}</p>
     </div>
 
@@ -111,9 +108,11 @@ export default Vue.extend({
       staff: false,
       busy: false,
       error: "",
+      pingIntervalId: null,
       players: [
         { team: "red", body: "m", image: "redm", label: "Red Team, man" },
         { team: "red", body: "f", image: "redf", label: "Red Team, woman" },
+        { team: "gm", body: "m", image: "gm", label: "Game Master" },
         { team: "blue", body: "m", image: "bluem", label: "Blue Team, man" },
         { team: "blue", body: "f", image: "bluef", label: "Blue Team, woman" },
       ],
@@ -140,7 +139,27 @@ export default Vue.extend({
       ],
     };
   },
+  computed: {
+    /** Only Outlands staff can pick the Game Master. */
+    availablePlayers(): { team: string; body: string; image: string; label: string }[] {
+      return this.players.filter((player) => player.team !== "gm" || this.staff);
+    },
+  },
   methods: {
+    /** This page has no chat, which is what normally records where a member is. */
+    async startPresence(): Promise<void> {
+      this.pingIntervalId = setInterval(() => {
+        this.$http.post("/member/ping").catch(console.error);
+      }, 5 * 60 * 1000);
+      try {
+        await this.$http.post("/member/joined", {
+          place_id: this.$store.data.place.id,
+          is_3d: this.$store.data.view3d ? 1 : 0,
+        });
+      } catch (error) {
+        console.error(error);
+      }
+    },
     enter(team: string, body: string): void {
       this.error = "";
       this.busy = true;
@@ -159,12 +178,16 @@ export default Vue.extend({
     },
   },
   async mounted() {
+    this.startPresence();
     try {
       const response = await this.$http.get("/outlands/status");
       this.staff = response.data.staff;
     } catch (error) {
       this.staff = false;
     }
+  },
+  beforeDestroy() {
+    clearInterval(this.pingIntervalId);
   },
 });
 </script>

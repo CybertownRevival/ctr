@@ -28,6 +28,7 @@ export interface WorldBrowserData {
     outlandsPass: any;
     outlandsTeam: string | null;
     outlandsNotice: string;
+    showChat: boolean;
     stopGame: (() => void) | null;
     listening3D: boolean;
     wasBeamedOut: boolean;
